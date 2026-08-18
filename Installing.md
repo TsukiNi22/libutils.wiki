@@ -65,3 +65,41 @@ curl -fsSL https://raw.githubusercontent.com/TsukiNi22/libutils/main/setup.sh | 
 
 # Manual Setup (copy)
 > Setup into `<your_project>/`
+
+### Clone the repository
+```bash
+git clone https://github.com/TsukiNi22/libutils.git
+cd libutils
+```
+
+### Build the lib
+```bash
+export BUILD=build
+cmake -S . -B $BUILD_DIR -DCMAKE_BUILD_TYPE=Optimized
+sudo cmake --build $BUILD_DIR --target install --parallel $(nproc)
+```
+
+### Move the builded lib & include where you want them
+```bash
+mv include/* <your_project>/include/
+mv build/libutils.a <your_project>/libs/
+```
+
+You can now compile your own project using the `-iquote=<your_project>/include/` and `-L./libs/ -libutils -lssl -lcrypto` or using cmake:
+```cmake
+target_include_directories(${TARGET} PRIVATE include)
+target_link_directories(${TARGET} PRIVATE ${CMAKE_SOURCE_DIR}/libs/)
+target_link_libraries(${TARGET} PRIVATE utils)
+```
+
+> [!NOTE]
+> Some part of the `libutils` need openssl
+
+Using command `-lssl -lcrypto` or with cmake:
+```cmake
+find_package(OpenSSL REQUIRED)
+target_link_libraries(${TARGET} PRIVATE
+    OpenSSL::SSL
+    OpenSSL::Crypto
+)
+```
