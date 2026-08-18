@@ -1,10 +1,10 @@
 # Getting started
-  - [Installing](Installing)
-  - [Usage](Usage)
+  - ### [Installing](Installing)
+  - ### [Usage](Usage)
     1. [Includes](Includes-usage)
     2. [Exception](Exception-usage)
     3. [Warning](Warning-usage)
-  - [Tools Preview](Tools-Preview)
+  - ### [Tools Preview](Tools-Preview)
 
 
 # [Sections/Tools](Sections)
