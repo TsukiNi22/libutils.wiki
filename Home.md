@@ -9,7 +9,7 @@
 | [Usage](Usage) | How to include and use libutils in your own project |
 | [Tools Preview](Tools-Preview) | Quick overview of all available tools and modules at a glance |
 | [Sections](Sections) | Detailed overview of all available tools and modules |
-| [Workflow (CI/CD)](Workflow-(CI‐CD)) | GitHub Actions pipeline, Docker images, and packaging/release process |
+| [Workflow (CI-CD)](Workflow-(CI‐CD)) | GitHub Actions pipeline, Docker images, and packaging/release process |
 
 ## Dependencies
 
