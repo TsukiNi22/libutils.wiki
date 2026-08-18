@@ -5,7 +5,11 @@
  
 | Page | Content |
 | ---- | ------- |
-| [Files Types](Files-Types) |  |
+| [Installing](Installing) | Installation methods: prebuilt packages, repository setup, building from source |
+| [Usage](Usage) | How to include and use libutils in your own project |
+| [Tools Preview](Tools-Preview) | Quick overview of all available tools and modules at a glance |
+| [Sections](Sections) | Detailed overview of all available tools and modules |
+| [Workflow (CI/CD)](Workflow-CI-CD) | GitHub Actions pipeline, Docker images, and packaging/release process |	
 
 ![License](https://img.shields.io/badge/Licence-MIT-brightgreen?style=for-the-badge&logo=github)
 ![Status](https://img.shields.io/badge/Status-Active-blue?style=for-the-badge)
