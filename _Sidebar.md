@@ -1,9 +1,9 @@
 # Getting started
   - ### [Installing](Installing)
   - ### [Usage](Usage)
-    1. [Includes](Includes-usage)
-    2. [Exception](Exception-usage)
-    3. [Warning](Warning-usage)
+    1. #### [Includes](Includes-usage)
+    2. #### [Exception](Exception-usage)
+    3. #### [Warning](Warning-usage)
   - ### [Tools Preview](Tools-Preview)
 
 
