@@ -8,14 +8,14 @@
 
 
 # [Sections/Tools](Sections)
-  ## Handling
-  - ### [Exception](Exception)
-  - ### [Verbose](Verbose)
-  - ### [Arguments](Arguments)
-  - ### [Network](Network)
+  ### Handling
+  - [Exception](Exception)
+  - [Verbose](Verbose)
+  - [Arguments](Arguments)
+  - [Network](Network)
     1. [Socket](Socket)
 
-  ## Tools
+  ### Tools
   - [BLT](BLT)
   - [Vector](Vector)
   - [Concepts](Concepts)
