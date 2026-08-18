@@ -1,9 +1,10 @@
-### Table of Contents
+## Table of Contents
  - [Packages](#packages)
  - [Quick Setup 1 (All)](#quick-setup---1-all)
  - [Quick Setup 2 (Limited)](#quick-setup---2-limited)
+ - [Manual Setup (copy)](#manual-setup-copy)
 
-## Packages
+# Packages
 
 > [!NOTE]
 > Most packages have a pre-release/unstable version named `<package_name>-pre`.
@@ -20,7 +21,7 @@
 | `libutils-db` | Compiled with debug options (intended for debugging only) |
 | `libutils-as` | Compiled with asan options (intended for debugging only) |
 
-## Quick Setup - 1 (all)
+# Quick Setup - 1 (all)
 > Setup into `/usr/local`
 
 ### Clone the repository
@@ -36,7 +37,7 @@ cmake -S . -B $BUILD_DIR
 sudo cmake --build $BUILD_DIR --target install --parallel $(nproc)
 ```
 
-## Quick Setup - 2 (Limited)
+# Quick Setup - 2 (Limited)
 > Setup into `/usr`
 
 > [!WARNING]
@@ -61,3 +62,6 @@ or with `curl`:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/TsukiNi22/libutils/main/setup.sh | bash -s
 ```
+
+# Manual Setup (copy)
+> Setup into `<your_project>/`
