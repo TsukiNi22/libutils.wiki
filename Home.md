@@ -11,6 +11,14 @@
 | [Sections](Sections) | Detailed overview of all available tools and modules |
 | [Workflow (CI/CD)](Workflow-CI-CD) | GitHub Actions pipeline, Docker images, and packaging/release process |
 
+## Dependencies
+
+| Name + Link | Status | Last Update |
+| ----------- | ------ | ----------- |
+| [c2dmp-hsm](https://github.com/TsukiNi22/c2dmp-hsm) | ![CD - Algorithm](https://github.com/TsukiNi22/c2dmp-hsm/actions/workflows/sync.yml/badge.svg) | ![](https://img.shields.io/github/last-commit/TsukiNi22/c2dmp-hsm) |
+| [s.o.s](https://github.com/TsukiNi22/s.o.s) | ![CD - Algorithm](https://github.com/TsukiNi22/s.o.s/actions/workflows/sync.yml/badge.svg) | ![](https://img.shields.io/github/last-commit/TsukiNi22/s.o.s) |
+
+---
 ![License](https://img.shields.io/badge/Licence-MIT-brightgreen?style=for-the-badge&logo=github)
 ![Status](https://img.shields.io/badge/Status-Active-blue?style=for-the-badge)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B-orange?style=for-the-badge&logo=cplusplus)
