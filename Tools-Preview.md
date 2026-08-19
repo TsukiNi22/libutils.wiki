@@ -8,7 +8,7 @@
  - [Exception](#exception)
  - [Manip](#manip)
  - [Math](#math)
- - [Middleware](#middleware)
+ - [Pool](#pool)
  - [Network](#network)
  - [Security](#security)
  - [Verbose](#verbose)
@@ -17,7 +17,7 @@
 | Name | Description |
 | ---- | ----------- |
 | c2dmp-hsm | Compare 2 string and return there 'distance' |
-| s.o.s | Steganographie tool to hide (securized) data into any type of file |
+| s.o.s | Stenography tool to hide (secured) data into any type of file |
 
 ## Arguments
 | Name | Description |
@@ -28,7 +28,7 @@
 ## Attribute
 | Name | Description |
 | ---- | ----------- |
-| Attribute | Different macro/define for the compiler/hinting that depends dynamicly on the c++ version |
+| Attribute | Different macro/define for the compiler/hinting that depends dynamically on the c++ version |
 
 ## BLT
 | Name | Description |
@@ -44,7 +44,7 @@
 ## Concepts
 | Name | Description |
 | ---- | ----------- |
-| Global | Different concepts with globa use |
+| Global | Different concepts with global use |
 | Operation | Different concepts for operator |
 
 ## Exception
@@ -80,10 +80,11 @@
 | Geometry | Multiple computing function for angle/points (sub-section) |
 | Trigo | Multiple computing function for angle/points (sub-section) |
 
-## Middleware
+## Pool
 | Name | Description |
 | ---- | ----------- |
-| Middleware | Allow the handling of multiple middleware has one |
+| Cluster | Handle multiple class of the same type like a cluster |
+| Middleware | Allow the handling of multiple middleware has one (sub-section) |
 
 ## Network
 | Name | Description |
@@ -95,8 +96,8 @@
 ## Security
 | Name | Description |
 | ---- | ----------- |
-| Encryption | Encrypt/Decrypt using for exemple RSA or AES (sub-section) |
-| Observer | Observer class and can report to the user abnormal comportement like memory leak using notifier (sub-section) |
+| Encryption | Encrypt/Decrypt using for example RSA or AES (sub-section) |
+| Observer | Observer class and can report to the user abnormal comportment like memory leak using notifier (sub-section) |
 
 ## Verbose
 | Name | Description |
