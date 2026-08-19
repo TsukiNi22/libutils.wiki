@@ -43,7 +43,7 @@ By using the given script `.py` (next step) the `.json` that you will create cou
 
 Output result `std::cout << e.formated() std::endl`
 ```bash
-[<type>] ...<file_paht:hyperlink>:<ligne> (<origin>) -> <message>
+[<type>] ...<file_path:hyperlink>:<ligne> (<origin>) -> <message>
 -------------------------------------------
 <function_demangled> = <info>
 -------------------------------------------
