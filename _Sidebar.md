@@ -1,5 +1,3 @@
-- # [Home](Home)
-
 # Getting started
   - ### [Installing](Installing)
   - ### [Usage](Usage)
