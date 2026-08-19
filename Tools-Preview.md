@@ -2,7 +2,7 @@
  - [Algorithms](#algorithms)
  - [Arguments](#arguments)
  - [Attribute](#attribute)
- - [Blt](#blt)
+ - [BLT](#blt)
  - [Cli](#cli)
  - [Concepts](#concepts)
  - [Exception](#exception)
@@ -29,7 +29,7 @@
 | ---- | ----------- |
 |  |  |
 
-## Blt
+## BLT
 | Name | Description |
 | ---- | ----------- |
 |  |  |
