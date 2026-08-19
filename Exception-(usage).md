@@ -1,7 +1,7 @@
 ## Table of Contents
- - [Setup - Config `.json`](#setup---config-.json)
- - [Setup - Script `.py`](#setup---script-.py)
- - [Setup - Compilation `.cmake`](#setup---compilation-.cmake)
+ - [Setup - Config `.json`](#setup---config-json)
+ - [Setup - Script `.py`](#setup---script-py)
+ - [Setup - Compilation `.cmake`](#setup---compilation-cmake)
  - [Usage](#usage)
 
 > [!IMPORTANT]
