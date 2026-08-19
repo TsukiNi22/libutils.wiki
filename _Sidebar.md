@@ -12,15 +12,15 @@
   ### Handling
   - [Exception](Exception)
   - [Verbose](Verbose)
+  - [Middleware](Middleware)
   - [Arguments](Arguments)
   - [Network](Network)
     1. [Socket](Socket)
 
   ### Tools
   - [BLT](BLT)
-  - [Vector](Vector)
+  - [Math](Math)
   - [Concepts](Concepts)
-  - [Middleware](Middleware)
   - [Manip](Manip)
     1. [IOManip](IOManip)
     2. [SManip](SManip)
