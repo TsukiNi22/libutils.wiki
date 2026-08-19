@@ -69,6 +69,12 @@ Output result `std::cout << e.formated() std::endl`
     ]
 }
 ```
+```bash
+[Error(fatal)] .../src/utils/exception/AException.cpp:39 (utils) -> Error during the setup of an exception
+-------------------------------------------
+void utils::exception::AException::subinit(void) = Restriction trigerred on a code & type combination
+-------------------------------------------
+```
 
 ## Setup - Script `.py`
 
