@@ -24,10 +24,10 @@ There is tow way to include the libutils
 
 | Define | Content |
 | ------ | ------- |
-| `_Exception` |  |
-| `_Verbose` |  |
-| `_Arguments` |  |
-| `_Network` |  |
+| `_Exception` | Custom exception with better output formatting and customization |
+| `_Verbose` | Multiple macro to enable/disable with different level the verbosity |
+| `_Arguments` | Handle `argv/argc` custom parsing and also settings/options storage (any type) |
+| `_Network` | Allow an easy handling for Client/Server based on unix socket |
 
 > _Tools
 
@@ -46,4 +46,5 @@ There is tow way to include the libutils
 
 | Define | Content |
 | ------ | ------- |
-| `_Attribute` |  |
+| `_Attribute` | Auto selection of attribute definition for `fallback`, `c++14`, `c++17` and `c++20`, such has: `[[likely]]`, `[[nodiscard]]`... |
+| `_Socket` | Handle unix socket init/close/send... (sub define of `_Network`) |
