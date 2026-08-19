@@ -1,3 +1,6 @@
+> [!WARNING]
+> This documentation is only up to date as of `19/08/2026`, using files from version `v2.4.0` [82beb0d](https://github.com/TsukiNi22/libutils/commit/82beb0d8c09cf8a4a334bb9ed2ee91bfe550c587).
+
 > [!NOTE]
 > The `libutils` is a utility library containing multiple tools for c++ project (see [here](https://github.com/TsukiNi22/cpp_project_template) for c++ project template) built with Clang and CMake, and distributed via a self-hosted repository (supported: `.rpm`, `.deb`).
 
