@@ -55,6 +55,7 @@
 | NoneException | An exception that should be treated not has an error, more like an exit |
 | WarningException | An exception that should be treated has a warning |
 | ErrorException | An exception that should be treated has an error |
+| CustomException | An exception without any default type |
 | FatalException | That exception will end by `std::abort` |
 
 ## Manip
