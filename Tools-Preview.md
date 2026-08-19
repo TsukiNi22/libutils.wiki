@@ -59,11 +59,13 @@
 
 ## Manip
 > IOManip
+
 | Name | Description |
 | ---- | ----------- |
 | ANSI | Different macro/function to edit or get information in the io |
 
 > SManip
+
 | Name | Description |
 | ---- | ----------- |
 | format | Something like `std::format` but to insert ANSI modification from `IOManip` |
