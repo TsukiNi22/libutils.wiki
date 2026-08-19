@@ -14,11 +14,14 @@ The exceptions are set using a `.json` and generated into a `.hpp` using a `.py`
 > [!NOTE]
 > If you use the cpp_project_template ([here](https://github.com/TsukiNi22/cpp_project_template)) many things that will be seen under are already setup
 
+> [!NOTE]
+> You can also install the libutils locally [here](https://github.com/TsukiNi22/libutils/wiki/Installing#quick-setup---1-all) and recompile it with your own custom exception (they will appear has internal ones)
+
 ## Setup - Config `.json`
 
 ### Emplacement
 > [!NOTE]
-> I use `cmake/config/exceptions/` to store the different `.json` but you can change it if you want, just remember to edit the `const.py` file with your custom path
+> I use `cmake/config/exceptions/` to store the different `.json` but you can change it if you want, just remember to edit the `const.py` file with your custom path and the path used in the cmake
 
 By using the given script `.py` (next step) the `.json` that you will create could be anywhere recursively or multiple file while it's in the root path `cmake/config/exceptions/`
 
@@ -88,5 +91,34 @@ void utils::exception::AException::subinit(void) = Restriction trigerred on a co
 > I use `cmake/scripts/` to store the different scripts but you can change it if you want, just remember to change the path used in the cmake with your custom path
 
 ## Setup - Compilation `.cmake`
+
+### Setup the execution of the script before the compilation
+```cmake
+file(GLOB_RECURSE EXCEPTION_CONFIG_FILES
+    CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/cmake/config/exceptions/*.json"
+)
+set(GENERATED_EXCEPTION_HEADER
+    "${CMAKE_SOURCE_DIR}/include/exception/generated_external_exception_header.hpp"
+)
+add_custom_command(
+    OUTPUT ${GENERATED_EXCEPTION_HEADER}
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/cmake/scripts/generate_exception_header.py
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    DEPENDS ${EXCEPTION_CONFIG_FILES} ${CMAKE_SOURCE_DIR}/cmake/scripts/generate_exception_header.py
+    COMMENT "Generating exception header (config changed)"
+    VERBATIM
+)
+add_custom_target(generated_external_exception_header
+    DEPENDS ${GENERATED_EXCEPTION_HEADER}
+)
+
+add_dependencies(${TARGET} generated_external_exception_header)
+```
+
+### Include directory needed by the libutils to find your custom exceptions
+```cmake
+target_include_directories(${TARGET} PRIVATE include/exception)
+```
 
 ## Usage
