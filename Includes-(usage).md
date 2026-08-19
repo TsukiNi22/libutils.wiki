@@ -26,6 +26,7 @@ There is tow way to include the libutils
 | ------ | ------- |
 | `_Exception` | Custom exception with better output formatting and customization |
 | `_Verbose` | Multiple macro to enable/disable with different level the verbosity |
+| `_Middleware` | Small class to store and use multiple middleware (or hooks) |
 | `_Arguments` | Handle `argv/argc` custom parsing and also settings/options storage (any type) |
 | `_Network` | Allow an easy handling for Client/Server based on unix socket |
 
@@ -35,7 +36,6 @@ There is tow way to include the libutils
 | ------ | ------- |
 | `_BLT` | Implementation of a bidirectional lookup table |
 | `_Concepts` | Different concepts that could be used for math and other things |
-| `_Middleware` | Small class to store and use multiple middleware (or hooks) |
 | `_Math` | Set of tools to manipulate point/angle and vector |
 | `_Manip` | Set of tools to manipulate the i/o or string |
 | `_Algorithms` | Multiple algorithms such has `c2dmp-hsm` or `s.o.s` |
