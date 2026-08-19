@@ -17,7 +17,7 @@ There is tow way to include the libutils
 | Define | Content |
 | ------ | ------- |
 | `_Handling` | `_Exception`, `_Verbose`, `_Arguments`, `_Network` |
-| `_Tools` | `_BLT`, `_Vector`, `_Concepts`, `_Middleware`, `_Manip`, `_Algorithms`, `_Cli`, `_Security` |
+| `_Tools` | `_BLT`, `_Concepts`, `_Middleware`, `_Math`, `_Manip`, `_Algorithms`, `_Cli`, `_Security` |
 
 ### Individual Defines
 > _Hanlding
@@ -34,9 +34,9 @@ There is tow way to include the libutils
 | Define | Content |
 | ------ | ------- |
 | `_BLT` | Implementation of a bidirectional lookup table |
-| `_Vector` | Definition of 2D/3D Vector (x, y, z) |
 | `_Concepts` | Different concepts that could be used for math and other things |
 | `_Middleware` | Small class to store and use multiple middleware (or hooks) |
+| `_Math` | Set of tools to manipulate point/angle and vector |
 | `_Manip` | Set of tools to manipulate the i/o or string |
 | `_Algorithms` | Multiple algorithms such has `c2dmp-hsm` or `s.o.s` |
 | `_Cli` | Full customizable & automated command line interface (doesn't handle line warping) |
@@ -54,3 +54,6 @@ There is tow way to include the libutils
 | `_SOS` | Algorithm used to hide data into any type of file | `_Algorithms` |
 | `_Encryption` | Tools such has RSA or AES to encrypt or decrypt data | `_Security` |
 | `_Observer` | Doesn't do any things, this is a dull import, maybe in the future | `_Security` |
+| `_Vector` | Definition of 2D/3D Vector (x, y, z) |
+| `_Geometry` | Different function to compute point/angle (2D/3D) |
+| `_Trigo` | Different function to compute point/angle (2D/3D) |
