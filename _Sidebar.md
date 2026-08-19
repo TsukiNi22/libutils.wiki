@@ -20,6 +20,9 @@
   ### Tools
   - [BLT](BLT)
   - [Math](Math)
+    1. [Vector](Vector)
+    1. [Geometry](Geometry)
+    1. [Trigo](Trigo)
   - [Concepts](Concepts)
   - [Manip](Manip)
     1. [IOManip](IOManip)
