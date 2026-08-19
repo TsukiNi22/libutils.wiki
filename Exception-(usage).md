@@ -78,6 +78,14 @@ void utils::exception::AException::subinit(void) = Restriction trigerred on a co
 
 ## Setup - Script `.py`
 
+### Files: [scripts.zip](https://github.com/user-attachments/files/31226509/scripts.zip)
+```bash
+> sha256sum scripts.zip 
+84cc95c2d812bf3d3cea4e2c8959978141306870311404bc364313ff8131e703  scripts.zip
+```
+
+> [!NOTE]
+> I use `cmake/config/scripts/` to store the different scripts but you can change it if you want, just remember to change the path used in the cmake with your custom path
 
 ## Setup - Compilation `.cmake`
 
