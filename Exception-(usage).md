@@ -1,3 +1,9 @@
+## Table of Contents
+ - [Setup - Config `.json`](#setup---config-.json)
+ - [Setup - Script `.py`](#setup---script-.py)
+ - [Setup - Compilation `.cmake`](#setup---compilation-.cmake)
+ - [Usage](#usage)
+
 > [!IMPORTANT]
 > The exception code from the libutils will be treated has `internal` and your custom ones has`external`
 >
