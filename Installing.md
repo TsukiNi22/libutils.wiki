@@ -5,6 +5,7 @@
  - [Manual Setup (copy)](#manual-setup-copy)
 
 # Packages
+> Only available after [Quick Setup 2 (Limited)](#quick-setup---2-limited)
 
 > [!NOTE]
 > Most packages have a pre-release/unstable version named `<package_name>-pre`.
