@@ -38,9 +38,9 @@ There is tow way to include the libutils
 | `_Concepts` | Different concepts that could be used for math and other things |
 | `_Middleware` | Small class to store and use multiple middleware (or hooks) |
 | `_Manip` | Set of tools to manipulate the i/o or string |
-| `_Algorithms` |  |
-| `_Cli` |  |
-| `_Security` |  |
+| `_Algorithms` | Multiple algorithms such has `c2dmp-hsm` or `s.o.s` |
+| `_Cli` | Full customizable & automated command line interface (doesn't handle line warping) |
+| `_Security` | Different tools used to encrypt/decrypt or secure lib usage |
 
 > Individual
 
@@ -50,3 +50,7 @@ There is tow way to include the libutils
 | `_Socket` | Handle unix socket init/close/send... (sub define of `_Network`) |
 | `_IOManip` | Set of tools to manipulate the i/o (sub define of `_Manip`) |
 | `_SManip` | Set of tools to manipulate string (sub define of `_Manip`) |
+| `_C2DMP` | Algorithm that give the `distance` between 2 string (sub define of `_Algorithms`) |
+| `_SOS` | Algorithm used to hide data into any type of file (sub define of `_Algorithms`) |
+| `_Encryption` | Tools such has RSA or AES to encrypt or decrypt data (sub define of `_Security`) |
+| `_Observer` | Doesn't do any things, this is a dull import, maybe in the future (sub define of `_Security`) |
