@@ -44,13 +44,13 @@ There is tow way to include the libutils
 
 > Individual
 
-| Define | Content |
-| ------ | ------- |
-| `_Attribute` | Auto selection of attribute definition for `fallback`, `c++14`, `c++17` and `c++20`, such has: `[[likely]]`, `[[nodiscard]]`... |
-| `_Socket` | Handle unix socket init/close/send... (sub define of `_Network`) |
-| `_IOManip` | Set of tools to manipulate the i/o (sub define of `_Manip`) |
-| `_SManip` | Set of tools to manipulate string (sub define of `_Manip`) |
-| `_C2DMP` | Algorithm that give the `distance` between 2 string (sub define of `_Algorithms`) |
-| `_SOS` | Algorithm used to hide data into any type of file (sub define of `_Algorithms`) |
-| `_Encryption` | Tools such has RSA or AES to encrypt or decrypt data (sub define of `_Security`) |
-| `_Observer` | Doesn't do any things, this is a dull import, maybe in the future (sub define of `_Security`) |
+| Define | Content | From |
+| ------ | ------- | ---- |
+| `_Attribute` | Auto selection of attribute definition for `fallback`, `c++14`, `c++17` and `c++20`, such has: `[[likely]]`, `[[nodiscard]]`... | `none` |
+| `_Socket` | Handle unix socket init/close/send... | `_Network` `
+| `_IOManip` | Set of tools to manipulate the i/o | `_Manip` |
+| `_SManip` | Set of tools to manipulate string | `_Manip` |
+| `_C2DMP` | Algorithm that give the `distance` between 2 string | `_Algorithms` |
+| `_SOS` | Algorithm used to hide data into any type of file | `_Algorithms` |
+| `_Encryption` | Tools such has RSA or AES to encrypt or decrypt data | `_Security` |
+| `_Observer` | Doesn't do any things, this is a dull import, maybe in the future | `_Security` |
