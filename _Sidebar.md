@@ -12,7 +12,9 @@
   ### Handling
   - [Exception](Exception)
   - [Verbose](Verbose)
-  - [Middleware](Middleware)
+  - [Pool](Pool)
+    1. [Middleware](Middleware)
+  - [Cli](Cli)
   - [Arguments](Arguments)
   - [Network](Network)
     1. [Socket](Socket)
@@ -28,7 +30,6 @@
     1. [IOManip](IOManip)
     2. [SManip](SManip)
   - [Algorithm](Algorithm)
-  - [Cli](Cli)
   - [Security](Security)
     1. [Encryption](Encryption)
     2. [Observer](Observer)
