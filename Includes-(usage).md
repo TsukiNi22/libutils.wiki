@@ -33,11 +33,11 @@ There is tow way to include the libutils
 
 | Define | Content |
 | ------ | ------- |
-| `_BLT` |  |
-| `_Vector` |  |
-| `_Concepts` |  |
-| `_Middleware` |  |
-| `_Manip` |  |
+| `_BLT` | Implementation of a bidirectional lookup table |
+| `_Vector` | Definition of 2D/3D Vector (x, y, z) |
+| `_Concepts` | Different concepts that could be used for math and other things |
+| `_Middleware` | Small class to store and use multiple middleware (or hooks) |
+| `_Manip` | Set of tools to manipulate the i/o or string |
 | `_Algorithms` |  |
 | `_Cli` |  |
 | `_Security` |  |
@@ -48,3 +48,5 @@ There is tow way to include the libutils
 | ------ | ------- |
 | `_Attribute` | Auto selection of attribute definition for `fallback`, `c++14`, `c++17` and `c++20`, such has: `[[likely]]`, `[[nodiscard]]`... |
 | `_Socket` | Handle unix socket init/close/send... (sub define of `_Network`) |
+| `_IOManip` | Set of tools to manipulate the i/o (sub define of `_Manip`) |
+| `_SManip` | Set of tools to manipulate string (sub define of `_Manip`) |
