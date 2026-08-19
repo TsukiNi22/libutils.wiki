@@ -16,6 +16,51 @@ The exceptions are set using a `.json` and generated into a `.hpp` using a `.py`
 
 ## Setup - Config `.json`
 
+### Emplacement
+> [!NOTE]
+> I use `cmake/config/exceptions/` to store the different `.json` but you can change it if you want, just remember to edit the `const.py` file with your custom path
+
+By using the given script `.py` (next step) the `.json` that you will create could be anywhere recursively or multiple file while it's in the root path `cmake/config/exceptions/`
+
+### Json Content
+> [!CAUTION]
+> The restriction allowed are: `None`, `Warning`, `Error`, `Fatal`
+```json
+{
+    "errors": [
+        {
+            "code": "<code_name>", // used with utils::exception::ExternalCode::<code_name>
+            "message": "<error_message>", // Returned by what()
+            "info": "<sub_info>", // Return by info(), can be removed and will be equal to "[None]" by default
+            "restrictions": ["<restriction1>", "<restriction2>", ...] // Restrict the <code_name> to certain type of error, can be removed and there will be no restriction
+        }
+    ]
+}
+```
+
+### Exemple - From libutils
+```json
+{
+    "errors": [
+        {
+            "code": "ExceptionCodeRestriction",
+            "message": "Error during the setup of an exception",
+            "info": "Restriction trigerred on a code & type combination",
+            "restrictions": ["Fatal", "Error"]
+        },
+        {
+            "code": "Exit",
+            "message": "Exit",
+            "info": "Exit",
+            "restrictions": ["None"]
+        },
+        {
+            "code": "Empty",
+            "message": "Empty"
+        }
+    ]
+}
+```
 
 ## Setup - Script `.py`
 
