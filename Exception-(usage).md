@@ -85,7 +85,7 @@ void utils::exception::AException::subinit(void) = Restriction trigerred on a co
 ```
 
 > [!NOTE]
-> I use `cmake/config/scripts/` to store the different scripts but you can change it if you want, just remember to change the path used in the cmake with your custom path
+> I use `cmake/scripts/` to store the different scripts but you can change it if you want, just remember to change the path used in the cmake with your custom path
 
 ## Setup - Compilation `.cmake`
 
