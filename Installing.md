@@ -85,7 +85,7 @@ mv include/* <your_project>/include/
 mv build/libutils.a <your_project>/libs/
 ```
 
-You can now compile your own project using the `-iquote=<your_project>/include/` and `-L./libs/ -libutils -lssl -lcrypto` or using cmake:
+You can now compile your own project using the `-iquote=<your_project>/include/` and `-L./libs/ -libutils` or using cmake:
 ```cmake
 target_include_directories(${TARGET} PRIVATE include)
 target_link_directories(${TARGET} PRIVATE ${CMAKE_SOURCE_DIR}/libs/)
