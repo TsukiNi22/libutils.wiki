@@ -128,7 +128,7 @@ target_include_directories(${TARGET} PRIVATE include/exception)
 After all this setup, you should be able to compile your project and use your own exception
 > This example is based on the promise that you have set an `Exit` exception that allow the type `None`
 ```c++
-throw utils::exception::NoneException(utils::exception::InternalCode::Exit); # internal exemple
-throw utils::exception::NoneException(utils::exception::ExternalCode::Exit); # external exemple
+throw utils::exception::NoneException(utils::exception::InternalCode::Exit); // internal exemple
+throw utils::exception::NoneException(utils::exception::ExternalCode::Exit); // external exemple
 ```
 In this case both will throw the same error due to duplicated code
