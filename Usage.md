@@ -1,5 +1,3 @@
-## Pages
-
 | Page | Content |
 | ---- | ------- |
 | [Includes](Includes-(usage)) | How to only include some parts of the libutils or everything... |
