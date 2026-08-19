@@ -121,4 +121,14 @@ add_dependencies(${TARGET} generated_external_exception_header)
 target_include_directories(${TARGET} PRIVATE include/exception)
 ```
 
+> PS: don't forget to include the libutils in your compilation ._.
+
 ## Usage
+
+After all this setup, you should be able to compile your project and use your own exception
+> This example is based on the promise that you have set an `Exit` exception that allow the type `None`
+```c++
+throw utils::exception::NoneException(utils::exception::InternalCode::Exit); # internal exemple
+throw utils::exception::NoneException(utils::exception::ExternalCode::Exit); # external exemple
+```
+In this case both will throw the same error due to duplicated code
