@@ -54,6 +54,6 @@ There is tow way to include the libutils
 | `_SOS` | Algorithm used to hide data into any type of file | `_Algorithms` |
 | `_Encryption` | Tools such has RSA or AES to encrypt or decrypt data | `_Security` |
 | `_Observer` | Doesn't do any things, this is a dull import, maybe in the future | `_Security` |
-| `_Vector` | Definition of 2D/3D Vector (x, y, z) |
-| `_Geometry` | Different function to compute point/angle (2D/3D) |
-| `_Trigo` | Different function to compute point/angle (2D/3D) |
+| `_Vector` | Definition of 2D/3D Vector (x, y, z) | `_Math` |
+| `_Geometry` | Different function to compute point/angle (2D/3D) | `_Math` |
+| `_Trigo` | Different function to compute point/angle (2D/3D) | `_Math` |
