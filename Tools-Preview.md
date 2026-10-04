@@ -2,104 +2,125 @@
  - [Algorithms](#algorithms)
  - [Arguments](#arguments)
  - [Attribute](#attribute)
- - [BLT](#blt)
  - [Cli](#cli)
  - [Concepts](#concepts)
+ - [Encapsulation](#encapsulation)
  - [Exception](#exception)
  - [Manip](#manip)
  - [Math](#math)
- - [Pool](#pool)
  - [Network](#network)
+ - [Pool](#pool)
  - [Security](#security)
+ - [System](#system)
+ - [Type](#type)
  - [Verbose](#verbose)
 
 ## Algorithms
 | Name | Description |
 | ---- | ----------- |
-| c2dmp-hsm | Compare 2 string and return there 'distance' |
-| s.o.s | Stenography tool to hide (secured) data into any type of file |
+| [c2dmp-hsm](Algorithms#c2dmp-hsm) | Compare 2 strings and return their 'distance' |
+| [s.o.s](Algorithms#sos) | Steganography tool to hide (secured) data into any type of signal |
 
 ## Arguments
 | Name | Description |
 | ---- | ----------- |
-| ArgParser | Handle custom parsing on `argv/argc` |
-| Settings | Allow to store different settings/options of any type |
+| [ArgParser](Arguments#argparser) | Handle custom parsing of `argv/argc` |
+| [Settings](Arguments#settings) | Store different settings/options of any type, with conversions from strings |
 
 ## Attribute
 | Name | Description |
 | ---- | ----------- |
-| Attribute | Different macro/define for the compiler/hinting that depends dynamically on the c++ version |
-
-## BLT
-| Name | Description |
-| ---- | ----------- |
-| BidirectionalLookupTable | A custom hash table that allow the value and the key to both value & key at the same time |
+| [Attribute](Attribute) | Macros for the compiler attributes that depend dynamically on the c++ version |
 
 ## Cli
 | Name | Description |
 | ---- | ----------- |
-| Cli | A customizable command line interface |
-| Flags | Multiple flag to enable/disable functionality of the cli |
+| [Cli](Cli) | A customizable command line interface |
+| [Flags](Cli#flags) | Multiple flags to enable/disable functionalities of the cli |
 
 ## Concepts
 | Name | Description |
 | ---- | ----------- |
-| Global | Different concepts with global use |
-| Operation | Different concepts for operator |
+| [Global](Concepts#global) | Different concepts with global use |
+| [Operation](Concepts#operations) | Different concepts for the operators |
+
+## Encapsulation
+| Name | Description |
+| ---- | ----------- |
+| [Pipe / Dup](Encapsulation#pipe--dup) | RAII pipe and fd duplication |
+| [Process](Encapsulation#process) | Fork / exec / wait / kill with pipes and dups |
+| [Poll](Encapsulation#poll) | `epoll` encapsulation |
+| [SharedObject](Encapsulation#sharedobject) | Load a `.so` and its functions |
+| [SharedMemory](Encapsulation#sharedmemory) | Message passing between processes through a shared memory |
 
 ## Exception
 | Name | Description |
 | ---- | ----------- |
-| Define | Different code & type used to init exception |
-| IException | The global interface for exception |
-| NoneException | An exception that should be treated not has an error, more like an exit |
-| WarningException | An exception that should be treated has a warning |
-| ErrorException | An exception that should be treated has an error |
-| CustomException | An exception without any default type |
-| FatalException | That exception will end by `std::abort` |
+| [Define](Exception#codes) | Different codes & types used to init an exception |
+| [IException](Exception#classes) | The global interface for the exceptions |
+| [NoneException](Exception#classes) | An exception that should not be treated as an error, more like an exit |
+| [WarningException](Exception#classes) | An exception that should be treated as a warning |
+| [ErrorException](Exception#classes) | An exception that should be treated as an error |
+| [CustomException](Exception#classes) | An exception without any default type |
+| [FatalException](Exception#classes) | That exception ends with `std::abort` |
 
 ## Manip
 > IOManip
 
 | Name | Description |
 | ---- | ----------- |
-| ANSI | Different macro/function to edit or get information in the io |
+| [ANSI](IOManip) | Functions to edit or get information from the terminal (colors, styles, cursor, mouse) |
 
 > SManip
 
 | Name | Description |
 | ---- | ----------- |
-| format | Something like `std::format` but to insert ANSI modification from `IOManip` |
-| Codec | Different codec use to encode/decode string (sub-section) |
-| Parser | Different parser use to format/parse string (sub-section) |
+| [format](SManip#format) | Something like `std::format` but to insert the ANSI styles from `IOManip` |
+| [Codec](SManip#codec) | Codecs used to encode/decode strings (Base64) |
+| [Parser](SManip#parser) | Parsers used to format/parse strings (EETP protocol) |
 
 ## Math
 | Name | Description |
 | ---- | ----------- |
-| Vector | Different vector to handle x, y, z value (sub-section) |
-| Geometry | Multiple computing function for angle/points (sub-section) |
-| Trigo | Multiple computing function for angle/points (sub-section) |
-
-## Pool
-| Name | Description |
-| ---- | ----------- |
-| Cluster | Handle multiple class of the same type like a cluster |
-| Middleware | Allow the handling of multiple middleware has one (sub-section) |
+| [Types](Math#types) | Coordinates, angles, directions, `CFrame` |
+| [Geometry](Geometry) | Point rotation and look vector |
+| [Trigo](Trigo) | Degree / radian conversion |
 
 ## Network
 | Name | Description |
 | ---- | ----------- |
-| Client | Handling of the network communication using unix socket for client side |
-| Server | Handling of the network communication using unix socket for server side |
-| Socket | Class that can close/open/send... unix socket (sub-section) |
+| [Client](Network#client) | Client side of a TCP connection |
+| [Server](Network#server) | Server side of a TCP connection, many clients |
+| [Socket](Socket) | Classes that open/close/send/receive on the sockets (sub-section) |
+
+## Pool
+| Name | Description |
+| ---- | ----------- |
+| [Cluster](Pool#cluster) | Handle multiple objects of the same type like a cluster |
+| [Middleware](Middleware) | Handle multiple middlewares as one (sub-section) |
 
 ## Security
 | Name | Description |
 | ---- | ----------- |
-| Encryption | Encrypt/Decrypt using for example RSA or AES (sub-section) |
-| Observer | Observer class and can report to the user abnormal comportment like memory leak using notifier (sub-section) |
+| [Encryption](Encryption) | Encrypt/Decrypt with RSA or AES (sub-section) |
+| [Observer](Observer) | Instance tracking and report of abnormal behaviors like memory leaks using notifiers (sub-section) |
+
+## System
+| Name | Description |
+| ---- | ----------- |
+| [IdHandler](System#idhandler) | Unique ids distribution |
+| [Scheduler](System#scheduler) | Run a function after a delay |
+| [LoadBalancer](System#loadbalancer) | Pool of workers, gives a free one |
+
+## Type
+| Name | Description |
+| ---- | ----------- |
+| [Vector](Vector) | 2D/3D vectors (checked and optimized) |
+| [Matrix](Matrix) | Matrices (checked and optimized) |
+| [BLT](BLT) | A table where the key and the value are both a key and a value at the same time |
+| [Freezable / Worker](Type) | Base classes for frozen objects and workers |
 
 ## Verbose
 | Name | Description |
 | ---- | ----------- |
-| Verbose | Multiple macro and define to handle verbose level and display |
+| [Verbose](Verbose) | Macros and defines to handle the verbose level and display |

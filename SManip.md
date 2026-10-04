@@ -1,0 +1,69 @@
+> [!NOTE]
+> Section `_SManip` (from `_Manip`) · Namespace `utils::smanip` · Headers `utils/manip/smanip/`
+
+String tools: styled text with tags, compile time strings, codecs and parsers.
+
+## Table of Contents
+ - [format](#format)
+ - [FixedString](#fixedstring)
+ - [Codec](#codec)
+ - [Parser](#parser)
+   - [EETP protocol](#eetp-protocol)
+
+## format
+`utils::smanip::format(s)` replaces the tags `<style|style|...>` by the ANSI sequences ([IOManip](IOManip)), `<>` resets the style. Unknown styles are ignored, the names are case insensitive.
+
+Styles: `reset`, `strong`, `dark`, `italic`, `underlined`, `flashing_fast`, `flashing_slow`, `reversed`, `hide`, `bar`, `monospace`, `framed`, `encircled`, `overlined`, `exposant`, `indice`.
+
+```cpp
+std::cout << utils::smanip::format("<strong|underlined>USAGE<> ./app [options]") << std::endl;
+```
+
+## FixedString
+`FixedString<N>`: a string usable as a template argument (`template<utils::smanip::FixedString name>`), with `view()` and `size()`. Used by the observers (`Observer<"Name">`).
+
+> [!NOTE]
+> `fixed_string` was renamed `FixedString` in `v3.0.0` (`fixed_string.hpp` still includes it).
+
+## Codec
+`ICodec` interface: `encode(s)`, `decode(s)`.
+
+| Codec | Description |
+| ----- | ----------- |
+| `codec::Base64Codec` | Base 64 (OpenSSL `EVP_EncodeBlock` / `EVP_DecodeBlock`), the trailing whitespace is ignored; `Codec` error on an invalid input, `OutOfBounds` over 2 GiB |
+
+> [!IMPORTANT]
+> Needs OpenSSL at the link (`-lssl -lcrypto`, given by `utils::utils` in CMake).
+
+## Parser
+`IParser<T>` / `AParser<T>`: `format(content)` / `parse(s)`, and `format(id, content)` / `parse(id, s)` for the parsers that keep a state per peer.
+
+### EETP protocol
+`parser::EETPParser` frames and encrypts the messages of a client / server connection (the id is the peer). A message is an `EETPContent{type, data}` (`type` of `typeSize` characters, default 1).
+
+| Type (`Char`) | Role |
+| ------------- | ---- |
+| `SYN` | Client -> server: the client RSA public key, encrypted with the **common** RSA key |
+| `SO` | Server -> client: a new AES-256 key, encrypted with the client public key |
+| `EM` | Disconnection, never encrypted, no data |
+| `ACK` / `NAK` | At most one data |
+| any other | Data encrypted with AES-256-GCM, a new random iv for each message |
+
+Frame: `<tag> ETB <content>`, the tag being `<iv><GCM tag>` (empty for the RSA / clear types), each part encoded with the codec (default `Base64Codec`, `setCodec`).
+
+```cpp
+#define _SManip
+#include <utils/utils.hpp>
+
+utils::smanip::parser::EETPParser client, server; // common RSA key read from ~/.ssh/common(.pub)
+std::string syn = client.format("server", {std::string(1, static_cast<char>(utils::iomanip::Char::SYN)), {}});
+(void)server.parse("client", syn);
+std::string so = server.format("client", {std::string(1, static_cast<char>(utils::iomanip::Char::SO)), {}});
+(void)client.parse("server", so);
+
+std::string framed = client.format("server", {"A", {"hello", "world"}});
+utils::smanip::parser::EETPContent content = server.parse("client", framed); // type "A", data {"hello", "world"}
+```
+
+> [!WARNING]
+> Both sides must use `v3.0.0` or later (framing changed). A tampered message fails the GCM authentication (`Decryption`, or `Codec` when the encoding is broken), a malformed frame throws `Parser`.

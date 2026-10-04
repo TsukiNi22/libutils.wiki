@@ -14,7 +14,7 @@
 | File Name | Content |
 | --------- | ------- |
 | `libutils` | Install the default packages (`libutils-dev`, `libutils-op`) |
-| `libutils-dev` | Contains all includes needed and cmake global configuration |
+| `libutils-dev` | Contains all includes needed and cmake global configuration (requires `openssl-devel` / `libssl-dev`) |
 | `libutils-dev-op` | Contains cmake configuration for `libutils-op` |
 | `libutils-dev-db` | Contains cmake configuration for `libutils-db` |
 | `libutils-dev-as` | Contains cmake configuration for `libutils-as` |
@@ -33,7 +33,7 @@ cd libutils
 
 ### Install the lib
 ```bash
-export BUILD=build
+export BUILD_DIR=build
 cmake -S . -B $BUILD_DIR
 sudo cmake --build $BUILD_DIR --target install --parallel $(nproc)
 ```
@@ -52,7 +52,10 @@ sudo cmake --build $BUILD_DIR --target install --parallel $(nproc)
 > [!NOTE]
 > The usage of `sudo` in the script can be remove using `--no-sudo` argument
 
-Run the setup script directly, without cloning the repository manually. It's setup the different file to allow installing tools to handle the different package from libutils.
+Run the setup script directly, without cloning the repository manually. It registers the libutils package repository so that the package manager can install the packages:
+1. Detect the distribution from `/etc/os-release` (`rpm` or `deb` based).
+2. `rpm`: add `/etc/yum.repos.d/libutils.repo` and import the GPG key.
+3. `deb`: add the GPG key in `/etc/apt/keyrings/libutils.gpg`, the source in `/etc/apt/sources.list.d/libutils.list`, then `apt-get update`.
 
 ```bash
 wget -qO- https://raw.githubusercontent.com/TsukiNi22/libutils/main/setup.sh | bash -s
@@ -63,6 +66,17 @@ or with `curl`:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/TsukiNi22/libutils/main/setup.sh | bash -s
 ```
+
+Then install the packages:
+```bash
+sudo dnf install libutils       # Fedora / RHEL
+sudo apt install libutils       # Debian / Ubuntu
+```
+
+| Argument | Effect |
+| -------- | ------ |
+| `--no-sudo` | Run without `sudo` (the script must already run as root) |
+| `-h`, `--help` | Display the usage |
 
 # Manual Setup (copy)
 > Setup into `<your_project>/`
@@ -75,18 +89,18 @@ cd libutils
 
 ### Build the lib
 ```bash
-export BUILD=build
+export BUILD_DIR=build
 cmake -S . -B $BUILD_DIR -DCMAKE_BUILD_TYPE=Optimized
-sudo cmake --build $BUILD_DIR --target install --parallel $(nproc)
+cmake --build $BUILD_DIR --parallel $(nproc)
 ```
 
 ### Move the builded lib & include where you want them
 ```bash
-mv include/* <your_project>/include/
-mv build/libutils.a <your_project>/libs/
+cp -r include/* build/generated/* <your_project>/include/
+cp build/libutils.a <your_project>/libs/
 ```
 
-You can now compile your own project using the `-iquote=<your_project>/include/` and `-L./libs/ -libutils` or using cmake:
+You can now compile your own project using `-I<your_project>/include/` and `-L<your_project>/libs/ -lutils` or using cmake:
 ```cmake
 target_include_directories(${TARGET} PRIVATE include)
 target_link_directories(${TARGET} PRIVATE ${CMAKE_SOURCE_DIR}/libs/)
@@ -94,7 +108,7 @@ target_link_libraries(${TARGET} PRIVATE utils)
 ```
 
 > [!NOTE]
-> Some part of the `libutils` need openssl
+> Some parts of the `libutils` need OpenSSL (`>= 3.0`)
 
 Using command `-lssl -lcrypto` or with cmake:
 ```cmake

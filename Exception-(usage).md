@@ -5,17 +5,17 @@
  - [Usage](#usage)
 
 > [!IMPORTANT]
-> The exception code from the libutils will be treated has `internal` and your custom ones has`external`
+> The exception code from the libutils will be treated as `internal` and your custom ones as `external`
 >
 > The external code that are a duplicate of internal will just point on the internal and will ignore there setup information
 
-The exceptions are set using a `.json` and generated into a `.hpp` using a `.py` script that will be given
+The exceptions are set in `.json` files and generated into a `.hpp` by a `.py` script (see [Exception](Exception) for the classes and the codes of the lib)
 
 > [!NOTE]
 > If you use the cpp_project_template ([here](https://github.com/TsukiNi22/cpp_project_template)) many things that will be seen under are already setup
 
 > [!NOTE]
-> You can also install the libutils locally [here](https://github.com/TsukiNi22/libutils/wiki/Installing#quick-setup---1-all) and recompile it with your own custom exception (they will appear has internal ones)
+> You can also install the libutils locally [here](Installing#quick-setup---1-all) and recompile it with your own custom exception (they will appear as internal ones)
 
 ## Setup - Config `.json`
 
@@ -41,7 +41,7 @@ By using the given script `.py` (next step) the `.json` that you will create cou
 }
 ```
 
-Output result `std::cout << e.formated() std::endl`
+Output result `std::cerr << e.formated() << std::endl`
 ```bash
 [<type>] ...<file_path:hyperlink>:<ligne> (<origin>) -> <message>
 -------------------------------------------
@@ -49,7 +49,7 @@ Output result `std::cout << e.formated() std::endl`
 -------------------------------------------
 ```
 
-### Exemple - From libutils
+### Example - From libutils
 ```json
 {
     "errors": [
@@ -81,11 +81,13 @@ void utils::exception::AException::subinit(void) = Restriction trigerred on a co
 
 ## Setup - Script `.py`
 
-### Files: [scripts.zip](https://github.com/user-attachments/files/31226509/scripts.zip)
-```bash
-> sha256sum scripts.zip 
-84cc95c2d812bf3d3cea4e2c8959978141306870311404bc364313ff8131e703  scripts.zip
-```
+### Files
+The scripts are in the project template: [`cmake/scripts/`](https://github.com/TsukiNi22/cpp_project_template/tree/main/cmake/scripts) (`generate_exception_header.py`, `const.py`).
+
+| File | Role |
+| ---- | ---- |
+| `generate_exception_header.py` | Reads every `.json` of `cmake/config/exceptions/` (recursively) and writes `include/exception/generated_external_exception_header.hpp` |
+| `const.py` | Paths (`CONFIG_EXCEPTION`, `GENERATED_EXCEPTION_HEADER`) and the exception types |
 
 > [!NOTE]
 > I use `cmake/scripts/` to store the different scripts but you can change it if you want, just remember to change the path used in the cmake with your custom path
@@ -121,14 +123,14 @@ add_dependencies(${TARGET} generated_external_exception_header)
 target_include_directories(${TARGET} PRIVATE include/exception)
 ```
 
-> PS: don't forget to include the libutils in your compilation ._.
+> PS: don't forget to link the libutils in your compilation ._. (`find_package(utils 3.0.0 REQUIRED)` + `target_link_libraries(${TARGET} PRIVATE utils::utils)`)
 
 ## Usage
 
 After all this setup, you should be able to compile your project and use your own exception
 > This example is based on the promise that you have set an `Exit` exception that allow the type `None`
 ```c++
-throw utils::exception::NoneException(utils::exception::InternalCode::Exit); // internal exemple
-throw utils::exception::NoneException(utils::exception::ExternalCode::Exit); // external exemple
+throw utils::exception::NoneException(utils::exception::InternalCode::Exit); // internal example
+throw utils::exception::NoneException(utils::exception::ExternalCode::Exit); // external example
 ```
 In this case both will throw the same error due to duplicated code

@@ -1,8 +1,11 @@
 > [!WARNING]
-> This documentation is only up to date as of `19/08/2026`, using files from version `v2.5.0` [92db177](https://github.com/TsukiNi22/libutils/commit/92db1779866b5404b54f88dc7ded06329bbecf6b).
+> This documentation is only up to date as of `05/10/2026`, using files from version `v3.0.0` [3b53ede](https://github.com/TsukiNi22/libutils/commit/3b53ede).
 
 > [!NOTE]
-> The `libutils` is a utility library containing multiple tools for c++ project (see [here](https://github.com/TsukiNi22/cpp_project_template) for c++ project template) built with Clang and CMake, and distributed via a self-hosted repository (supported: `.rpm`, `.deb`).
+> The `libutils` is a C++20 utility library containing multiple tools for c++ projects (see [here](https://github.com/TsukiNi22/cpp_project_template) for the c++ project template) built with Clang and CMake, and distributed via a self-hosted repository (supported: `.rpm`, `.deb`).
+
+> [!TIP]
+> Technical documentation and interactive graph of the project: [tsukini22.github.io/libutils/docs](https://tsukini22.github.io/libutils/docs/).
 
 ## Wiki Pages
 
@@ -12,19 +15,22 @@
 | [Usage](Usage) | How to include and use libutils in your own project |
 | [Tools Preview](Tools-Preview) | Quick overview of all available tools and modules at a glance |
 | [Sections](Sections) | Detailed overview of all available tools and modules |
-| [Workflow (CI-CD)](Workflow-(CI‐CD)) | GitHub Actions pipeline, Docker images, and packaging/release process |
+| [Workflow (CI-CD)](Workflow-(CI‐CD)) | GitHub Actions pipeline, packaging and release process |
 
 ## Dependencies
 
 > [!CAUTION]
-> This project's license does not apply to the content of the dependencies included in `libutils`.
+> The MIT license of this project only applies to the code of `libutils` itself, not to its dependencies (see [THIRD_PARTY_NOTICES.md](https://github.com/TsukiNi22/libutils/blob/main/THIRD_PARTY_NOTICES.md)).
+>
+> The algorithms synced in `include/utils/algorithms/` are under **CC BY-NC-SA 4.0**: no commercial use without an agreement with the author.
 
-| Name + Link | Status | Last Update |
-| ----------- | ------ | ----------- |
-| [c2dmp-hsm](https://github.com/TsukiNi22/c2dmp-hsm) | ![CD - Algorithm](https://github.com/TsukiNi22/c2dmp-hsm/actions/workflows/sync.yml/badge.svg) | ![](https://img.shields.io/github/last-commit/TsukiNi22/c2dmp-hsm) |
-| [s.o.s](https://github.com/TsukiNi22/s.o.s) | ![CD - Algorithm](https://github.com/TsukiNi22/s.o.s/actions/workflows/sync.yml/badge.svg) | ![](https://img.shields.io/github/last-commit/TsukiNi22/s.o.s) |
+| Name + Link | License | Status | Last Update |
+| ----------- | ------- | ------ | ----------- |
+| [c2dmp-hsm](https://github.com/TsukiNi22/c2dmp-hsm) | CC BY-NC-SA 4.0 | ![CD - Algorithm](https://github.com/TsukiNi22/c2dmp-hsm/actions/workflows/sync.yml/badge.svg) | ![](https://img.shields.io/github/last-commit/TsukiNi22/c2dmp-hsm) |
+| [s.o.s](https://github.com/TsukiNi22/s.o.s) | CC BY-NC-SA 4.0 | ![CD - Algorithm](https://github.com/TsukiNi22/s.o.s/actions/workflows/sync.yml/badge.svg) | ![](https://img.shields.io/github/last-commit/TsukiNi22/s.o.s) |
+| [OpenSSL](https://www.openssl.org) | Apache-2.0 | linked (system package) | — |
 
 ---
 ![License](https://img.shields.io/badge/Licence-MIT-brightgreen?style=for-the-badge&logo=github)
 ![Status](https://img.shields.io/badge/Status-Active-blue?style=for-the-badge)
-![Language](https://img.shields.io/badge/Language-C%2B%2B-orange?style=for-the-badge&logo=cplusplus)
+![Language](https://img.shields.io/badge/Language-C%2B%2B20-orange?style=for-the-badge&logo=cplusplus)

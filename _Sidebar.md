@@ -20,19 +20,24 @@
     1. [Socket](Socket)
 
   ### Tools
-  - [BLT](BLT)
   - [Math](Math)
-    1. [Vector](Vector)
     1. [Geometry](Geometry)
-    1. [Trigo](Trigo)
+    2. [Trigo](Trigo)
   - [Concepts](Concepts)
+  - [Encapsulation](Encapsulation)
+  - [System](System)
+  - [Type](Type)
+    1. [Vector](Vector)
+    2. [Matrix](Matrix)
+    3. [BLT](BLT)
   - [Manip](Manip)
     1. [IOManip](IOManip)
     2. [SManip](SManip)
-  - [Algorithm](Algorithm)
+  - [Algorithms](Algorithms)
   - [Security](Security)
     1. [Encryption](Encryption)
     2. [Observer](Observer)
+  - [Attribute](Attribute)
 
 # Miscellaneous
  - ### [Workflow (CI-CD)](Workflow-(CI‐CD))
