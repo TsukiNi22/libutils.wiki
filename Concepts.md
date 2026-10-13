@@ -19,7 +19,7 @@ C++20 concepts used to constrain the templates of the library (vectors, matrices
 | `Streamable<T>` | `std::ostream << t` is valid |
 
 > [!WARNING]
-> `convertible_to` was renamed `ConvertibleTo` in `v3.0.0`; the old name is kept until ~`v4.0.0` without warning (a concept can't be deprecated).
+> `convertible_to` (renamed `ConvertibleTo` in `v3.0.0`) was removed in `v4.0.0`.
 
 ## Operations
 `utils/concepts/OperationConcepts.hpp`, each one exists for the same type (`Addable<T>`) and between two types (`AddableWith<T, U>`):

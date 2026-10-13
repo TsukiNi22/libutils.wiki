@@ -23,7 +23,7 @@ std::cout << utils::smanip::format("<strong|underlined>USAGE<> ./app [options]")
 `FixedString<N>`: a string usable as a template argument (`template<utils::smanip::FixedString name>`), with `view()` and `size()`. Used by the observers (`Observer<"Name">`).
 
 > [!NOTE]
-> `fixed_string` was renamed `FixedString` in `v3.0.0` (`fixed_string.hpp` still includes it).
+> `fixed_string` (renamed `FixedString` in `v3.0.0`) and `fixed_string.hpp` were removed in `v4.0.0`.
 
 ## Codec
 `ICodec` interface: `encode(s)`, `decode(s)`.

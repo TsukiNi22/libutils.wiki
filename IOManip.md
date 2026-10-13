@@ -62,6 +62,7 @@ Functions returning the ANSI escape sequences (to write on a terminal) and reade
 | `mouse_adv_tracking_enable()` / `_disable()` | SGR mouse reports |
 | `report_focus_enable()` / `report_focus_disabled()` | Focus in / out (`ESC[I` / `ESC[O`) |
 | `report_past_enable()` / `report_past_disable()` | Bracketed paste (`ESC[200~ ... ESC[201~`) |
+| `enable_ansi()` | Windows: enable the virtual terminal mode of the console (the sequences are interpreted), call it once at the start; `true` on Unix (nothing to do) |
 
 ## Reports
 

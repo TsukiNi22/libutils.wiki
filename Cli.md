@@ -80,6 +80,9 @@ Built-in commands: `help` (list of the commands), `exit` / `quit` / `bye` (stop 
 > [!NOTE]
 > `Cli(true)` catches `Ctrl-C` / `Ctrl-Z` (the previous handlers are restored by the destructor). The terminal is put in raw mode while the cli runs, only when stdin is a tty.
 
+> [!NOTE]
+> Windows: the console is set through `utils::platform::tcgetattr` / `tcsetattr` (no line input, no echo, VT input & output); `Ctrl-Z` is a char (no `SIGTSTP`), the history is in `%USERPROFILE%` when `HOME` is not set.
+
 ## Hooks
 
 | Hook | Setter / reset | Default |

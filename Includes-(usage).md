@@ -55,12 +55,13 @@ Define the sections right before the include:
 | ------ | ------- | ---- |
 | `_Math` | Types and functions to manipulate points/angles | [Math](Math) |
 | `_Concepts` | Concepts for the operations and other things | [Concepts](Concepts) |
-| `_Encapsulation` | Pipe, dup, process, epoll, shared object (`.so`) and shared memory encapsulation | [Encapsulation](Encapsulation) |
+| `_Encapsulation` | Pipe, dup, process, poll, shared object (`.so` / `.dll`) and shared memory encapsulation | [Encapsulation](Encapsulation) |
 | `_System` | Id handler, scheduler and load balancer | [System](System) |
 | `_CustomType` | Vectors, matrices, bidirectional lookup table, freezable, worker | [Type](Type) |
 | `_Manip` | Tools to manipulate the i/o or strings | [Manip](Manip) |
 | `_Algorithms` | Algorithms such as `c2dmp-hsm` or `s.o.s` | [Algorithms](Algorithms) |
 | `_Security` | Tools to encrypt/decrypt or secure the lib usage | [Security](Security) |
+| `_Platform` | POSIX calls for Unix & Windows (same names & contract), platform macros | [Platform](Platform) |
 
 > Individual
 

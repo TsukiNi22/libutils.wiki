@@ -9,6 +9,7 @@
  - [Manip](#manip)
  - [Math](#math)
  - [Network](#network)
+ - [Platform](#platform)
  - [Pool](#pool)
  - [Security](#security)
  - [System](#system)
@@ -48,9 +49,9 @@
 | Name | Description |
 | ---- | ----------- |
 | [Pipe / Dup](Encapsulation#pipe--dup) | RAII pipe and fd duplication |
-| [Process](Encapsulation#process) | Fork / exec / wait / kill with pipes and dups |
-| [Poll](Encapsulation#poll) | `epoll` encapsulation |
-| [SharedObject](Encapsulation#sharedobject) | Load a `.so` and its functions |
+| [Process](Encapsulation#process) | Spawn / wait / kill a process with pipes and dups |
+| [Poll](Encapsulation#poll) | `epoll` encapsulation (emulated over `WSAPoll` on Windows) |
+| [SharedObject](Encapsulation#sharedobject) | Load a `.so` / `.dll` and its functions |
 | [SharedMemory](Encapsulation#sharedmemory) | Message passing between processes through a shared memory |
 
 ## Exception
@@ -92,6 +93,12 @@
 | [Client](Network#client) | Client side of a TCP connection |
 | [Server](Network#server) | Server side of a TCP connection, many clients |
 | [Socket](Socket) | Classes that open/close/send/receive on the sockets (sub-section) |
+
+## Platform
+| Name | Description |
+| ---- | ----------- |
+| [Detection](Platform#platform-detection) | `UTILS_UNIX`, `UTILS_WINDOWS`, `UTILS_PLATFORM` |
+| [Calls](Platform#calls) | POSIX calls for Unix & Windows (`close`, `socket`, `epoll_*`, `dlopen`, `tcgetattr`...) |
 
 ## Pool
 | Name | Description |

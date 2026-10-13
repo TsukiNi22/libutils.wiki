@@ -3,6 +3,7 @@
  - [Quick Setup 1 (All)](#quick-setup---1-all)
  - [Quick Setup 2 (Limited)](#quick-setup---2-limited)
  - [Manual Setup (copy)](#manual-setup-copy)
+ - [Windows (cross compilation)](#windows-cross-compilation)
 
 # Packages
 > Only available after [Quick Setup 2 (Limited)](#quick-setup---2-limited)
@@ -118,3 +119,26 @@ target_link_libraries(${TARGET} PRIVATE
     OpenSSL::Crypto
 )
 ```
+
+# Windows (cross compilation)
+> Build `libutils.a` for Windows (x86_64) from Linux with the MinGW-w64 toolchain
+
+| Name | Fedora (`dnf`) | Debian/Ubuntu (`apt`) |
+| ---- | -------------- | --------------------- |
+| MinGW-w64 (GCC >= 13) | `mingw64-gcc-c++` | `g++-mingw-w64-x86-64` |
+| OpenSSL for MinGW | `mingw64-openssl` | built for MinGW (no package) |
+| Wine (tests only) | `wine` | `wine64` |
+
+```bash
+export BUILD_DIR=build-windows
+cmake -S . -B $BUILD_DIR -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain/mingw-w64.cmake -DCMAKE_BUILD_TYPE=Optimized
+cmake --build $BUILD_DIR --parallel $(nproc)
+cmake --install $BUILD_DIR --prefix <windows_prefix>    # include/, lib/libutils.a, lib/cmake/utils/
+cmake --build $BUILD_DIR --target package                 # ZIP archive of the install tree
+```
+
+> [!NOTE]
+> No AddressSanitizer with MinGW: the `Asan` mode is built like `Debug`. With `-DBUILD_TESTS=ON`, GoogleTest is downloaded and `ctest` runs the tests with `wine`.
+
+> [!WARNING]
+> Include `<windows.h>` **before** `<utils/utils.hpp>` (or define `WIN32_LEAN_AND_MEAN`): the complete `<windows.h>` declares a member named `_unused`, a libutils attribute macro.

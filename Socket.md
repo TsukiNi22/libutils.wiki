@@ -3,8 +3,8 @@
 
 The socket layer used by the [Network](Network) `Server` and `Client`: it opens the connection, splits the stream into payloads and buffers what is not complete yet. One socket object handles every fd of a server (each method takes the fd, `-1` = the socket itself).
 
-> [!WARNING]
-> Since `v3.0.0` the sockets are in `utils::network` (were `utils::network::socket`). The old names are kept with a migration warning until ~`v4.0.0`.
+> [!NOTE]
+> Same API on Unix and Windows (Winsock 2 through [Platform](Platform)). The old `utils::network::socket` names were removed in `v4.0.0`: use `utils::network`.
 
 ## Table of Contents
  - [Classes](#classes)
@@ -20,7 +20,7 @@ The socket layer used by the [Network](Network) `Server` and `Client`: it opens 
 | ----- | ----------- |
 | `ISocket` | Interface used by the `Server` / `Client` |
 | `ASocket` | Common implementation: buffers, payload splitting, overflow check |
-| `TCPSocket` | TCP implementation (`connect`, `listen`, `accept`, `recv`, `send` on POSIX sockets, `MSG_NOSIGNAL`) |
+| `TCPSocket` | TCP implementation (`connect`, `listen`, `accept`, `recv`, `send` of [Platform](Platform), `MSG_NOSIGNAL`) |
 
 ## Connection
 

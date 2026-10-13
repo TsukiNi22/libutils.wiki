@@ -37,6 +37,7 @@
   - [Security](Security)
     1. [Encryption](Encryption)
     2. [Observer](Observer)
+  - [Platform](Platform)
   - [Attribute](Attribute)
 
 # Miscellaneous

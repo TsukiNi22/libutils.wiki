@@ -1,7 +1,7 @@
 > [!NOTE]
 > Section `_Network` (group `_Handling`) · Namespace `utils::network` · Headers `utils/network/`
 
-A TCP `Server` and `Client` built on a socket ([Socket](Socket)). The messages (**payloads**) are strings separated by `'\n'` by default; `listen` reads what is available without blocking, `join` waits for the next event.
+A TCP `Server` and `Client` built on a socket ([Socket](Socket)). The messages (**payloads**) are strings separated by `'\n'` by default; `listen` reads what is available without blocking, `join` waits for the next event. Same API on Unix and Windows (the epoll is emulated over `WSAPoll` on Windows, see [Platform](Platform#windows-behavior)).
 
 ## Table of Contents
  - [Types](#types)

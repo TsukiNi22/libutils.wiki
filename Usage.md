@@ -6,7 +6,7 @@
 ## CMake
 Once installed ([Installing](Installing)):
 ```cmake
-find_package(utils 3.0.0 REQUIRED)                      # minimal version
+find_package(utils 4.0.0 REQUIRED)                      # minimal version
 target_link_libraries(${TARGET} PRIVATE utils::utils)   # includes, static lib & OpenSSL
 ```
 
@@ -20,6 +20,9 @@ The library linked follows the `CMAKE_BUILD_TYPE` of your project:
 
 A missing package stops the configuration with a message giving the package to install.
 
+> [!NOTE]
+> Windows (MinGW-w64): the same `find_package` on the install tree of the cross compiled library ([Installing](Installing#windows-cross-compilation)); `utils::utils` also links `ws2_32`.
+
 ## Include
 ```c++
 #define _Network        // only the needed sections (nothing defined = everything)
@@ -27,7 +30,7 @@ A missing package stops the configuration with a message giving the package to i
 
 int main(void)
 {
-    std::cout << utils::version << std::endl; // "v3.0.0"
+    std::cout << utils::version << std::endl; // "v4.0.0"
     return 0;
 }
 ```

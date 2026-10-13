@@ -68,4 +68,4 @@ An `RSAKey` loaded from files shared by both sides (used by the EETP handshake, 
 | `string_to_key(std::string)` | `std::string` to bytes |
 
 > [!NOTE]
-> `keyToString` / `stringToKey` were renamed in `v3.0.0`, kept with a migration warning until ~`v4.0.0`.
+> `keyToString` / `stringToKey` (renamed `key_to_string` / `string_to_key` in `v3.0.0`) were removed in `v4.0.0`.

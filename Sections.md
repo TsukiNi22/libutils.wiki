@@ -31,6 +31,7 @@
 | [Manip](Manip) | `_Manip` | `utils::iomanip`, `utils::smanip` | [IOManip](IOManip), [SManip](SManip) |
 | [Algorithms](Algorithms) | `_Algorithms` | `utils::algorithms` | c2dmp-hsm, s.o.s (CC BY-NC-SA 4.0) |
 | [Security](Security) | `_Security` | `utils::security` | [Encryption](Encryption), [Observer](Observer) |
+| [Platform](Platform) | `_Platform` | `utils::platform` | POSIX calls for Unix & Windows (`close`, `socket`, `epoll_*`, `dlopen`, `tcgetattr`...), platform macros |
 | [Attribute](Attribute) | `_Attribute` | macros | Compiler attributes per c++ version |
 
 ## Errors & conventions
@@ -38,3 +39,4 @@
 - Many methods take a `failsafe` boolean (print a warning instead of throwing) or a `safe_mode` boolean (lock, thread safe).
 - The check hooks return `std::optional<std::string>`: `std::nullopt` = valid, a string = the error message.
 - Most classes are movable but not copyable, and are tracked by an [Observer](Observer) (memory leak report at exit).
+- Every class has the same API on Unix and Windows (MinGW-w64): only a call without Windows equivalent raises a `FatalException` (`UndefinedCall`), see [Encapsulation](Encapsulation#process).

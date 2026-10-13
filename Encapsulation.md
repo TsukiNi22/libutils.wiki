@@ -1,7 +1,7 @@
 > [!NOTE]
 > Section `_Encapsulation` (group `_Tools`) · Namespace `utils::encapsulation` · Headers `utils/encapsulation/`
 
-RAII wrappers around the POSIX tools: the fds are closed by the destructors, every error is an exception with the `errno` message as info.
+RAII wrappers around the system tools (through [Platform](Platform), same API on Unix and Windows): the fds are closed by the destructors, every error is an exception with the `errno` message as info.
 
 ## Table of Contents
  - [Pipe & Dup](#pipe--dup)
@@ -36,17 +36,20 @@ Both are movable, not copyable.
 | ------ | ----------- |
 | `pipe(read, write)` / `pipe(Pipe&)` / `pipe(std::vector<Pipe>&)` | Pipes created (`trigger`) by the next `spawn` |
 | `dup(origin, clone = -1)` / `dup(Dup&)` / `dup(std::vector<Dup>&)` | Dups applied in the child (ex: redirect its stdout) |
-| `spawn()` | `fork`: returns `0` in the child, the pid in the parent |
-| `spawn(path, args)` | `fork` + `execvp(path, args)` in the child, returns the pid (exit code `127` when the exec or a dup fails) |
-| `replace(path, args)` | `execvp` in the current process (never returns: exec or `_exit(127)`) |
-| `wait()` | `waitpid`, returns a `Status{unknown, exited, code, sig}` |
-| `kill()` | `SIGKILL` then wait |
+| `spawn()` | `fork`: returns `0` in the child, the pid in the parent (Windows: `FatalException` `UndefinedCall`) |
+| `spawn(path, args)` | `fork` + `execvp(path, args)` in the child, returns the pid (exit code `127` when the exec or a dup fails); Windows: `CreateProcess`, searched in the `PATH` |
+| `replace(path, args)` | `execvp` in the current process (never returns: exec or `_exit(127)`); Windows: CRT `_execvp` |
+| `wait()` | `waitpid`, returns a `Status{unknown, exited, code, sig}` (Windows: exit code, `sig` always `0`) |
+| `kill()` | `SIGKILL` then wait (Windows: `TerminateProcess`, exit code `137`) |
 | `is()` | Is the child alive |
 | `isChild()`, `isParent()`, `getPid()` | State |
 | `getPipes()`, `getDups()`, `clear()` | Access / close the pipes and dups |
 
 > [!NOTE]
 > The destructor of the parent kills a running child. The dups are checked before the `fork`: an invalid one throws `Dup` in the caller.
+
+> [!IMPORTANT]
+> Windows has no `fork`: `spawn()` raises a `FatalException` (`UndefinedCall`, the program aborts), and only the fds `0`, `1`, `2` of the child can be redirected by `dup` (another `clone` -> same `FatalException` at `spawn`). Only the redirected standard handles are given to the child, so the other pipes don't leak and EOF stays reachable.
 
 ```cpp
 #define _Encapsulation
@@ -63,7 +66,7 @@ utils::encapsulation::Status status = process.wait(); // status.exited, status.c
 ```
 
 ## Poll
-Wrapper of `epoll`.
+Wrapper of `epoll` ([Platform](Platform#windows-behavior): emulated over `WSAPoll` on Windows, sockets only, level triggered).
 
 | Method | Description |
 | ------ | ----------- |
@@ -75,11 +78,11 @@ Wrapper of `epoll`.
 | `size()`, `contains(fd)`, `getFd()`, `close()` | State |
 
 ## SharedObject
-Load a shared library (`.so`) and its functions.
+Load a shared library (`.so`, `.dll` on Windows) and its functions.
 
 | Method | Description |
 | ------ | ----------- |
-| `SharedObject(path)` | `dlopen` (`Dlopen` error) |
+| `SharedObject(path)` | `dlopen` (`Dlopen` error), `LoadLibrary` on Windows |
 | `loadFunction<T>(name)` | `dlsym`, cast to the function pointer type `T` (`Dlsym` error) |
 | `isLoaded()`, `path()`, `get()` | State, path, raw handle |
 
@@ -91,6 +94,9 @@ StrlenFn fn = libc.loadFunction<StrlenFn>("strlen");
 
 ## SharedMemory
 Message passing between processes through a POSIX shared memory divided in **slots** (`queue` slots of `size` bytes). Each instance has an **ownership** (default: its pid) used to address the messages; a reader thread copies the messages for this instance into a local storage.
+
+> [!NOTE]
+> Windows: a file mapping (`Local\utils-shm-<name>`) and a named event instead of the futex (the readers are woken within 10 ms); the memory is destroyed with its last handle (no persistence like `/dev/shm`).
 
 | Method | Description |
 | ------ | ----------- |
@@ -132,6 +138,7 @@ auto messages = client.read();                               // id -> payloads
 | Code | When |
 | ---- | ---- |
 | `Pipe`, `Dup`, `Fork`, `Waitpid`, `Kill`, `Process` | `Pipe` / `Dup` / `Process` failures |
-| `EPoll` | `epoll` failures |
+| `UndefinedCall` | Windows: `Process::spawn()` or a `dup` on a fd other than `0`, `1`, `2` (`FatalException`) |
+| `EPoll` | `epoll` failures (Windows: a non socket fd, `EPOLLET`) |
 | `Dlopen`, `Dlsym`, `Dlclose` | `SharedObject` |
 | `ShmOpen`, `Ftruncate`, `Fstat`, `Mmap`, `OutOfMemory`, `OutOfBounds`, `InvalidArgument`, `InvalidId` | `SharedMemory` (no free slot, message bigger than a slot, empty size...) |
