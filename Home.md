@@ -1,5 +1,5 @@
 > [!WARNING]
-> This documentation is only up to date as of `13/10/2026`, using files from version `v4.0.0` [3458891](https://github.com/TsukiNi22/libutils/commit/3458891).
+> This documentation is only up to date as of `15/10/2026`, using files from version `v4.1.0` [44e09ed](https://github.com/TsukiNi22/libutils/commit/44e09ed).
 
 > [!NOTE]
 > The `libutils` is a C++20 utility library containing multiple tools for c++ projects (see [here](https://github.com/TsukiNi22/cpp_project_template) for the c++ project template) built with Clang and CMake, and distributed via a self-hosted repository (supported: `.rpm`, `.deb`). It runs on Unix (Linux, BSD, macOS) and on Windows (cross compiled with MinGW-w64, see [Installing](Installing#windows-cross-compilation)).

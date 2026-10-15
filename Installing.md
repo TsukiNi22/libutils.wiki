@@ -23,6 +23,17 @@
 | `libutils-db` | Compiled with debug options (intended for debugging only) |
 | `libutils-as` | Compiled with asan options (intended for debugging only) |
 
+**Windows** (MinGW-w64 cross compilation, installed in the MinGW sysroot: `/usr/x86_64-w64-mingw32/sys-root/mingw` on Fedora, `/usr/x86_64-w64-mingw32` on Debian/Ubuntu)
+
+| File Name | Content |
+| --------- | ------- |
+| `mingw64-libutils` | Install the default Windows packages (`mingw64-libutils-dev`, `mingw64-libutils-op`) |
+| `mingw64-libutils-dev` | All includes needed and cmake global configuration (requires `mingw64-openssl` on Fedora, OpenSSL for MinGW built by hand on Debian) |
+| `mingw64-libutils-dev-op` | Contains cmake configuration for `mingw64-libutils-op` |
+| `mingw64-libutils-dev-db` | Contains cmake configuration for `mingw64-libutils-db` |
+| `mingw64-libutils-op` | Windows, compiled with optimization options |
+| `mingw64-libutils-db` | Windows, compiled with debug options (no asan version with MinGW) |
+
 # Quick Setup - 1 (all)
 > Setup into `/usr/local`
 
@@ -123,6 +134,14 @@ target_link_libraries(${TARGET} PRIVATE
 # Windows (cross compilation)
 > Build `libutils.a` for Windows (x86_64) from Linux with the MinGW-w64 toolchain
 
+From the packages (after the `setup.sh` of [Quick Setup 2 (Limited)](#quick-setup---2-limited)), installed in the MinGW sysroot:
+```bash
+sudo dnf install mingw64-libutils-pre       # Fedora: + mingw64-libutils-db-pre for Debug (requires mingw64-openssl)
+sudo apt install mingw64-libutils-pre       # Debian/Ubuntu: OpenSSL for MinGW must be built by hand
+```
+
+From the sources:
+
 | Name | Fedora (`dnf`) | Debian/Ubuntu (`apt`) |
 | ---- | -------------- | --------------------- |
 | MinGW-w64 (GCC >= 13) | `mingw64-gcc-c++` | `g++-mingw-w64-x86-64` |
@@ -134,7 +153,7 @@ export BUILD_DIR=build-windows
 cmake -S . -B $BUILD_DIR -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain/mingw-w64.cmake -DCMAKE_BUILD_TYPE=Optimized
 cmake --build $BUILD_DIR --parallel $(nproc)
 cmake --install $BUILD_DIR --prefix <windows_prefix>    # include/, lib/libutils.a, lib/cmake/utils/
-cmake --build $BUILD_DIR --target package                 # ZIP archive of the install tree
+cmake --build $BUILD_DIR --target package                 # mingw64-libutils-* RPM/DEB (MinGW sysroot)
 ```
 
 > [!NOTE]

@@ -6,22 +6,22 @@
 ## CMake
 Once installed ([Installing](Installing)):
 ```cmake
-find_package(utils 4.0.0 REQUIRED)                      # minimal version
+find_package(utils 4.1.0 REQUIRED)                      # minimal version
 target_link_libraries(${TARGET} PRIVATE utils::utils)   # includes, static lib & OpenSSL
 ```
 
 The library linked follows the `CMAKE_BUILD_TYPE` of your project:
 
-| Your build type | Library | Package needed |
-| --------------- | ------- | -------------- |
-| `Debug` | `libutils_debug.a` | `libutils-db` |
-| `Asan` | `libutils_asan.a` (build your project with `-fsanitize=address` too) | `libutils-as` |
-| anything else | `libutils.a` (optimized) | `libutils-op` (in `libutils`) |
+| Your build type | Library | Package needed (Linux) | Package needed (Windows) |
+| --------------- | ------- | ---------------------- | ------------------------ |
+| `Debug` | `libutils_debug.a` | `libutils-db` | `mingw64-libutils-db` |
+| `Asan` | `libutils_asan.a` (build your project with `-fsanitize=address` too) | `libutils-as` | none (no AddressSanitizer with MinGW, use `Debug`) |
+| anything else | `libutils.a` (optimized) | `libutils-op` (in `libutils`) | `mingw64-libutils-op` (in `mingw64-libutils`) |
 
 A missing package stops the configuration with a message giving the package to install.
 
 > [!NOTE]
-> Windows (MinGW-w64): the same `find_package` on the install tree of the cross compiled library ([Installing](Installing#windows-cross-compilation)); `utils::utils` also links `ws2_32`.
+> Windows (MinGW-w64): the same CMake code works for both. Configure your project with a MinGW toolchain whose `CMAKE_FIND_ROOT_PATH` is the MinGW sysroot (`-DCMAKE_TOOLCHAIN_FILE=`: `cmake/toolchain/mingw-w64.cmake` of libutils, or `/usr/share/mingw/toolchain-mingw64.cmake` / `mingw64-cmake` on Fedora): `find_package` finds the `mingw64-libutils*` packages ([Installing](Installing#windows-cross-compilation)) or the install tree of a source build, and `utils::utils` also links `ws2_32`.
 
 ## Include
 ```c++
@@ -30,7 +30,7 @@ A missing package stops the configuration with a message giving the package to i
 
 int main(void)
 {
-    std::cout << utils::version << std::endl; // "v4.0.0"
+    std::cout << utils::version << std::endl; // "v4.1.0"
     return 0;
 }
 ```
