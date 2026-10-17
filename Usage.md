@@ -6,7 +6,7 @@
 ## CMake
 Once installed ([Installing](Installing)):
 ```cmake
-find_package(utils 4.1.0 REQUIRED)                      # minimal version
+find_package(utils 4.2.0 REQUIRED)                      # minimal version
 target_link_libraries(${TARGET} PRIVATE utils::utils)   # includes, static lib & OpenSSL
 ```
 
@@ -18,7 +18,7 @@ The library linked follows the `CMAKE_BUILD_TYPE` of your project:
 | `Asan` | `libutils_asan.a` (build your project with `-fsanitize=address` too) | `libutils-as` | none (no AddressSanitizer with MinGW, use `Debug`) |
 | anything else | `libutils.a` (optimized) | `libutils-op` (in `libutils`) | `mingw64-libutils-op` (in `mingw64-libutils`) |
 
-A missing package stops the configuration with a message giving the package to install.
+A missing package stops the configuration with a message giving the package to install (same package names for RPM, DEB and Arch).
 
 > [!NOTE]
 > Windows (MinGW-w64): the same CMake code works for both. Configure your project with a MinGW toolchain whose `CMAKE_FIND_ROOT_PATH` is the MinGW sysroot (`-DCMAKE_TOOLCHAIN_FILE=`: `cmake/toolchain/mingw-w64.cmake` of libutils, or `/usr/share/mingw/toolchain-mingw64.cmake` / `mingw64-cmake` on Fedora): `find_package` finds the `mingw64-libutils*` packages ([Installing](Installing#windows-cross-compilation)) or the install tree of a source build, and `utils::utils` also links `ws2_32`. Everything about Windows: [Windows (usage)](Windows-(usage)).
@@ -30,7 +30,7 @@ A missing package stops the configuration with a message giving the package to i
 
 int main(void)
 {
-    std::cout << utils::version << std::endl; // "v4.1.0"
+    std::cout << utils::version << std::endl; // "v4.2.0"
     return 0;
 }
 ```

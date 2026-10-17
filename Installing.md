@@ -11,6 +11,8 @@
 > [!NOTE]
 > Most packages have a pre-release/unstable version named `<package_name>-pre`.
 > The `-pre` packages are marked as obsolete by any release/stable package (without `-pre`) of the same version or higher.
+>
+> The same packages exist as RPM (Fedora), DEB (Debian/Ubuntu) and Arch Linux (pacman, `.pkg.tar.zst`): same names, content and dependencies (on Arch the libraries are in `/usr/lib`).
 
 | File Name | Content |
 | --------- | ------- |
@@ -59,15 +61,16 @@ sudo cmake --build $BUILD_DIR --target install --parallel $(nproc)
 > If the error still persists, it might be due to an error in the repository
 
 > [!WARNING]
-> Restriction: `fedora-based (rpm)`, `debian-based (deb)`
+> Restriction: `fedora-based (rpm)`, `debian-based (deb)`, `arch-based (pacman)`
 
 > [!NOTE]
 > The usage of `sudo` in the script can be remove using `--no-sudo` argument
 
 Run the setup script directly, without cloning the repository manually. It registers the libutils package repository so that the package manager can install the packages:
-1. Detect the distribution from `/etc/os-release` (`rpm` or `deb` based).
+1. Detect the distribution from `/etc/os-release` (`rpm`, `deb` or `arch` based).
 2. `rpm`: add `/etc/yum.repos.d/libutils.repo` and import the GPG key.
 3. `deb`: add the GPG key in `/etc/apt/keyrings/libutils.gpg`, the source in `/etc/apt/sources.list.d/libutils.list`, then `apt-get update`.
+4. `arch`: add the GPG key to the pacman keyring (`pacman-key --add` + `--lsign-key`), the `[libutils]` repository in `/etc/pacman.conf` (`SigLevel = Required`, packages and database signed), then `pacman -Sy`.
 
 ```bash
 wget -qO- https://raw.githubusercontent.com/TsukiNi22/libutils/main/setup.sh | bash -s
@@ -83,6 +86,7 @@ Then install the packages:
 ```bash
 sudo dnf install libutils       # Fedora / RHEL
 sudo apt install libutils       # Debian / Ubuntu
+sudo pacman -S libutils         # Arch Linux
 ```
 
 | Argument | Effect |

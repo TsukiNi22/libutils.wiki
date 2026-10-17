@@ -1,8 +1,8 @@
 > [!WARNING]
-> This documentation is only up to date as of `15/10/2026`, using files from version `v4.1.0` [eec28ab](https://github.com/TsukiNi22/libutils/commit/eec28ab).
+> This documentation is only up to date as of `17/10/2026`, using files from version `v4.2.0` [37cfbf6](https://github.com/TsukiNi22/libutils/commit/37cfbf6).
 
 > [!NOTE]
-> The `libutils` is a C++20 utility library containing multiple tools for c++ projects (see [here](https://github.com/TsukiNi22/cpp_project_template) for the c++ project template) built with Clang and CMake, and distributed via a self-hosted repository (supported: `.rpm`, `.deb`). It runs on Unix (Linux, BSD, macOS) and on Windows (cross compiled with MinGW-w64, distributed as the `mingw64-libutils*` packages, see [Windows (usage)](Windows-(usage))).
+> The `libutils` is a C++20 utility library containing multiple tools for c++ projects (see [here](https://github.com/TsukiNi22/cpp_project_template) for the c++ project template) built with Clang and CMake, and distributed via a self-hosted repository (supported: `.rpm`, `.deb`, Arch `.pkg.tar.zst`). It runs on Unix (Linux, BSD, macOS) and on Windows (cross compiled with MinGW-w64, distributed as the `mingw64-libutils*` packages, see [Windows (usage)](Windows-(usage))).
 
 > [!TIP]
 > Technical documentation and interactive graph of the project: [tsukini22.github.io/libutils/docs](https://tsukini22.github.io/libutils/docs/).

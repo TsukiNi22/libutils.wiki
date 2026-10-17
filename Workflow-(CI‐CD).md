@@ -29,7 +29,7 @@ The pre-release of the packages (`<package_name>-pre`) can be triggered by 2 eve
 The release of the packages (channel `stable`) can only be triggered by pushing a tag that matches exactly `vx.x.x` (ex: `v4.0.0`)
 
 ## Publication
-The packages are signed (GPG) and published on the `gh-pages` branch (`https://tsukini22.github.io/libutils`): `fedora/44/x86_64` (RPM, `createrepo_c`) and `debian` (APT `stable main`). Two publications never run at the same time (queued).
+The packages are signed (GPG) and published on the `gh-pages` branch (`https://tsukini22.github.io/libutils`): `fedora/44/x86_64` (RPM, `createrepo_c`), `debian` (APT `stable main`) and `arch/x86_64` (pacman, `repo-add`: packages and database signed, the `-pre` packages pruned like the others). Two publications never run at the same time (queued).
 
 ## Downstream notification
 > Depends on `Build - Packages (CI/CD)` result
