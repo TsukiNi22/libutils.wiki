@@ -132,7 +132,7 @@ target_link_libraries(${TARGET} PRIVATE
 ```
 
 # Windows (cross compilation)
-> Build `libutils.a` for Windows (x86_64) from Linux with the MinGW-w64 toolchain
+> Build `libutils.a` for Windows (x86_64) from Linux with the MinGW-w64 toolchain (complete guide: [Windows (usage)](Windows-(usage)))
 
 From the packages (after the `setup.sh` of [Quick Setup 2 (Limited)](#quick-setup---2-limited)), installed in the MinGW sysroot:
 ```bash
@@ -157,7 +157,7 @@ cmake --build $BUILD_DIR --target package                 # mingw64-libutils-* R
 ```
 
 > [!NOTE]
-> No AddressSanitizer with MinGW: the `Asan` mode is built like `Debug`. With `-DBUILD_TESTS=ON`, GoogleTest is downloaded and `ctest` runs the tests with `wine`.
+> No AddressSanitizer with MinGW: the `Asan` mode is built like `Debug`. With `-DBUILD_TESTS=ON`, the GoogleTest built for MinGW in the sysroot is used (else it is downloaded) and `ctest` runs the tests with `wine`.
 
 > [!WARNING]
 > Include `<windows.h>` **before** `<utils/utils.hpp>` (or define `WIN32_LEAN_AND_MEAN`): the complete `<windows.h>` declares a member named `_unused`, a libutils attribute macro.

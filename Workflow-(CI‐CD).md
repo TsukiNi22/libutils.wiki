@@ -1,6 +1,6 @@
 ## Workflows
 - The workflow `Dispatch (CI/CD)` runs on every push (branch `main` or tag `v*`, not for `*.md` / `*.txt` only changes) and decides what to trigger based on the ref/commit message
-- The workflow `Unit Tests - Libraries (CI)` builds the unit tests and executes them (`ctest`, in parallel)
+- The workflow `Unit Tests - Libraries (CI)` builds the unit tests and executes them (`ctest`, in parallel): on Linux (`unit-tests` image) and on Windows (`build-unit-tests-windows` job, MinGW-w64 build run with `wine` in the `mingw64-unit-tests` image)
 - The workflow `Build - Packages (CI/CD)` builds the packages (`.rpm`/`.deb`), signs them and publishes them on the `gh-pages` package repository: the Linux ones in the `ci` image, the Windows ones (`mingw64-libutils*`) in a separate job `build-packages-windows` on the `mingw64-ci` image; the publication waits for both
 - The workflow `Build - Libraries (CI)` only builds the libraries and checks that the 3 libraries exist (`libutils.a`, `libutils_debug.a`, `libutils_asan.a`), without producing or publishing packages
 
