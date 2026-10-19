@@ -232,6 +232,9 @@ utils::exception::FatalException(utils::exception::InternalCode::Mmap, "shm");  
 | `PromiseCanceled` | The promise was canceled | Fatal, Error, Warning |
 | `Frozen` | Can't edit a frozen things | Fatal, Error, Warning |
 | `ShouldBeFrozen` | Can only do this after freezing the object | Fatal, Error, Warning |
+| `GpuUnavailable` | No gpu available for the requested mode | Fatal, Error, Warning |
+| `GpuAllocation` | The gpu memory allocation failed | Fatal, Error, Warning |
+| `GpuTransfer` | A transfer of the gpu memory failed | Fatal, Error, Warning |
 
 ### `utils/type.json`
 

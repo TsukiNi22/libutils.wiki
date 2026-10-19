@@ -26,7 +26,7 @@
 | [Math](Math) | `_Math` | `utils::math` | Types, [Geometry](Geometry), [Trigo](Trigo) |
 | [Concepts](Concepts) | `_Concepts` | `utils::concepts` | Operation and global concepts |
 | [Encapsulation](Encapsulation) | `_Encapsulation` | `utils::encapsulation` | Pipe, Dup, Process, Poll, SharedObject, SharedMemory |
-| [System](System) | `_System` | `utils::system` | IdHandler, Scheduler, LoadBalancer |
+| [System](System) | `_System` | `utils::system` | IdHandler, Scheduler, LoadBalancer, HybridMemory |
 | [Type](Type) | `_CustomType` | `utils::type` | [Vector](Vector), [Matrix](Matrix), [BLT](BLT), Freezable, Worker |
 | [Manip](Manip) | `_Manip` | `utils::iomanip`, `utils::smanip` | [IOManip](IOManip), [SManip](SManip) |
 | [Algorithms](Algorithms) | `_Algorithms` | `utils::algorithms` | c2dmp-hsm, s.o.s (CC BY-NC-SA 4.0) |

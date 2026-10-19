@@ -118,6 +118,7 @@
 | [IdHandler](System#idhandler) | Unique ids distribution |
 | [Scheduler](System#scheduler) | Run a function after a delay |
 | [LoadBalancer](System#loadbalancer) | Pool of workers, gives a free one |
+| [HybridMemory](System#hybridmemory) | Typed memory on the GPU (CUDA, OpenCL, Vulkan) or in the RAM |
 
 ## Type
 | Name | Description |
