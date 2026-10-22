@@ -1,5 +1,5 @@
 <details open>
-<summary><b>Getting started</b></summary>
+<summary><h2>Getting started</h2></summary>
 
 - [Installing](Installing)
 - [Usage](Usage)
@@ -12,14 +12,14 @@
 </details>
 
 <details open>
-<summary><b>Sections</b></summary>
+<summary><h2>Sections</h2></summary>
 
 - [Overview](Sections)
 
 </details>
 
 <details>
-<summary><b>Handling</b></summary>
+<summary><h2>Handling</h2></summary>
 
 - [Exception](Exception)
 - [Verbose](Verbose)
@@ -33,7 +33,7 @@
 </details>
 
 <details>
-<summary><b>Tools</b></summary>
+<summary><h2>Tools</h2></summary>
 
 - [Math](Math)
   - [Geometry](Geometry)
@@ -58,7 +58,7 @@
 </details>
 
 <details>
-<summary><b>Miscellaneous</b></summary>
+<summary><h2>Miscellaneous</h2></summary>
 
 - [Workflow (CI-CD)](Workflow-(CI‐CD))
 
