@@ -1,46 +1,69 @@
-# Getting started
-  - ### [Installing](Installing)
-  - ### [Usage](Usage)
-    1. [Includes](Includes-(usage))
-    2. [Exception](Exception-(usage))
-    3. [Warning](Warning-(usage))
-    4. [Windows](Windows-(usage))
-  - ### [Tools Preview](Tools-Preview)
+<details open>
+<summary><b>Getting started</b></summary>
 
-# Sections/Tools
-  - ### [Overview](Sections)
-  ### Handling
-  - [Exception](Exception)
-  - [Verbose](Verbose)
-  - [Pool](Pool)
-    1. [Middleware](Middleware)
-  - [Cli](Cli)
-  - [Arguments](Arguments)
-  - [Network](Network)
-    1. [Socket](Socket)
+- [Installing](Installing)
+- [Usage](Usage)
+  - [Includes](Includes-(usage))
+  - [Exception](Exception-(usage))
+  - [Warning](Warning-(usage))
+  - [Windows](Windows-(usage))
+- [Tools Preview](Tools-Preview)
 
-  ### Tools
-  - [Math](Math)
-    1. [Geometry](Geometry)
-    2. [Trigo](Trigo)
-  - [Concepts](Concepts)
-  - [Encapsulation](Encapsulation)
-  - [System](System)
-  - [Type](Type)
-    1. [Vector](Vector)
-    2. [Matrix](Matrix)
-    3. [BLT](BLT)
-  - [Manip](Manip)
-    1. [IOManip](IOManip)
-    2. [SManip](SManip)
-  - [Algorithms](Algorithms)
-  - [Security](Security)
-    1. [Encryption](Encryption)
-    2. [Observer](Observer)
-  - [Platform](Platform)
-  - [Attribute](Attribute)
+</details>
 
-# Miscellaneous
- - ### [Workflow (CI-CD)](Workflow-(CI‐CD))
+<details open>
+<summary><b>Sections</b></summary>
+
+- [Overview](Sections)
+
+</details>
+
+<details>
+<summary><b>Handling</b></summary>
+
+- [Exception](Exception)
+- [Verbose](Verbose)
+- [Pool](Pool)
+  - [Middleware](Middleware)
+- [Cli](Cli)
+- [Arguments](Arguments)
+- [Network](Network)
+  - [Socket](Socket)
+
+</details>
+
+<details>
+<summary><b>Tools</b></summary>
+
+- [Math](Math)
+  - [Geometry](Geometry)
+  - [Trigo](Trigo)
+- [Concepts](Concepts)
+- [Encapsulation](Encapsulation)
+- [System](System)
+- [Type](Type)
+  - [Vector](Vector)
+  - [Matrix](Matrix)
+  - [BLT](BLT)
+- [Manip](Manip)
+  - [IOManip](IOManip)
+  - [SManip](SManip)
+- [Algorithms](Algorithms)
+- [Security](Security)
+  - [Encryption](Encryption)
+  - [Observer](Observer)
+- [Platform](Platform)
+- [Attribute](Attribute)
+
+</details>
+
+<details>
+<summary><b>Miscellaneous</b></summary>
+
+- [Workflow (CI-CD)](Workflow-(CI‐CD))
+
+</details>
+
+---
 
 ![License](https://img.shields.io/badge/Licence-MIT-brightgreen?style=for-the-badge&logo=github)
