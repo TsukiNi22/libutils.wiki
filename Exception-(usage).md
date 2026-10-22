@@ -82,12 +82,24 @@ void utils::exception::AException::subinit(void) = Restriction trigerred on a co
 ## Setup - Script `.py`
 
 ### Files
-The scripts are in the project template: [`cmake/scripts/`](https://github.com/TsukiNi22/cpp_project_template/tree/main/cmake/scripts) (`generate_exception_header.py`, `const.py`).
+The scripts are in the project template: [`cmake/scripts/`](https://github.com/TsukiNi22/cpp_project_template/tree/main/cmake/scripts), copy the folder in your project, or download only the useful files (`generate_exception_header.py`, `const.py`, `requirements.txt`) as an archive to extract at the root of the project: [scripts.zip](https://github.com/TsukiNi22/libutils/wiki/scripts.zip)
+```bash
+sha256sum scripts.zip
+f969642ec52bb9bf0491ee215dae9b64f5e5775a574d87287fbd55146c4435b3  scripts.zip
+```
 
 | File | Role |
 | ---- | ---- |
 | `generate_exception_header.py` | Reads every `.json` of `cmake/config/exceptions/` (recursively) and writes `include/exception/generated_external_exception_header.hpp` |
-| `const.py` | Paths (`CONFIG_EXCEPTION`, `GENERATED_EXCEPTION_HEADER`) and the exception types |
+| `const.py` | Paths (`CONFIG_EXCEPTION`, `GENERATED_EXCEPTION_HEADER`), the names of the generated sections (`ExternalCode`...) and the exception types |
+| `requirements.txt` | Python packages to install before the generation (none needed for now: nothing is installed when the file has no requirement, nor when run as root) |
+| `check_files.sh` | Optional, used by the `unregistered` CMake target to list the `src/*.cpp` missing from the `SRC` list |
+
+The generator stops with an error (and no header) on:
+- a `code` that isn't a C++ identifier, or that is `Undefined` (reserved)
+- a `code` defined twice (in the same or in two `.json`)
+
+A `restrictions` value other than `None`, `Warning`, `Error`, `Fatal` is reported and ignored.
 
 > [!NOTE]
 > I use `cmake/scripts/` to store the different scripts but you can change it if you want, just remember to change the path used in the cmake with your custom path
@@ -111,7 +123,7 @@ add_custom_command(
     COMMENT "Generating exception header (config changed)"
     VERBATIM
 )
-add_custom_target(generated_external_exception_header
+add_custom_target(generated_external_exception_header ALL # ALL: also generated for a header-only project
     DEPENDS ${GENERATED_EXCEPTION_HEADER}
 )
 
