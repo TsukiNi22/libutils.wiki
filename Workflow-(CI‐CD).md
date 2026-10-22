@@ -13,6 +13,9 @@
 > [!TIP]
 > A commit containing the string `[ignore]` (preferably in the description) skips the whole CI.
 
+## Pre-commit hook
+`.githooks/pre-commit` runs `xstyle` on the staged lines at each `git commit` (locally, never on GitHub): a `minor` or worse issue refuses the commit, `negligible` ones are listed. Enable it once per clone with `git config core.hooksPath .githooks`, skip it once with `git commit --no-verify` (or `XSTYLE_HOOK=0`). Without `xstyle` installed it only warns.
+
 ## Pre-Release (unstable)
 > Depends on `Unit Tests - Libraries (CI)` result
 
