@@ -39,4 +39,5 @@
 - Many methods take a `failsafe` boolean (print a warning instead of throwing) or a `safe_mode` boolean (lock, thread safe).
 - The check hooks return `std::optional<std::string>`: `std::nullopt` = valid, a string = the error message.
 - Most classes are movable but not copyable, and are tracked by an [Observer](Observer) (memory leak report at exit).
+- Every section except `_Concepts` has a C API (`<utils.h>`, `utils_<section>_*` functions on opaque handles, errors in the thread local `utils_exception`), see [C API (usage)](C-API-(usage)).
 - Every class has the same API on Unix and Windows (MinGW-w64): only a call without Windows equivalent raises a `FatalException` (`UndefinedCall`), see [Encapsulation](Encapsulation#process) and [Windows (usage)](Windows-(usage)).

@@ -11,6 +11,7 @@ A customizable interactive command line: commands, prompt, history, arrows, hint
  - [Middlewares](#middlewares)
  - [Exit codes](#exit-codes)
  - [Example](#example)
+ - [C API](#c-api)
 
 ## Flags
 `utils::cli::Flag` values combined with `|`, set with `setFlags`, `addFlags`, `subFlags`, `resetFlags` (back to `flags::DEFAULT`).
@@ -143,3 +144,54 @@ int main(void)
     return cli.getCode();
 }
 ```
+
+## C API
+Every call of `Cli` goes through the opaque handle `utils_cli_t*` (`utils_cli_create(sig)` / `utils_cli_destroy`). The thread of `THREAD` is kept in the handle: wait for it with `utils_cli_join`.
+
+| C++ | C |
+|---|---|
+| `Cli(sig)` | `utils_cli_create(sig)` (`NULL` on error) / `utils_cli_destroy(cli)` (kills and joins a running cli) |
+| `setFlags(flags::TERM2)` | `utils_cli_set_flags(cli, C_API_CLI_FLAGS_TERM2)` (`C_API_CLI_FLAG_*` combined with `\|`) |
+| parsed command | `utils_cli_set_parsed_command(cli, name, fn, min, max, data, force)`, `fn(cli, argc, argv, data)` with `argv[0]` = the command |
+| raw command | `utils_cli_set_raw_command(cli, name, fn, data, force)` |
+| `start(inputs, call)` | `utils_cli_start(cli, inputs, count, call)` |
+| hooks, middlewares | `utils_cli_set_*_hook`, `utils_cli_<name>_middlewares_add_before` / `_add_after` / `_clear` |
+| `strcode(code)`, `getHistory()` | `utils_cli_strcode` / `utils_cli_strcode_r`, `utils_cli_history_get` / `_r`, `utils_cli_history_size` |
+| `ParsedData` | `utils_cli_parsed_t*` (`utils_cli_parsed_*`) |
+
+A callback returns `UTILS_OK`, `UTILS_KO` (with `utils_fail(code, info)` for the message) or `C_API_CLI_EXIT` to stop the cli like the `exit` command.
+
+```c
+#define _Cli
+#include <utils.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+static int add(const utils_cli_t* cli, size_t argc, const char* const* argv, void* data)
+{
+    (void)cli;
+    (void)argc;
+    (void)data;
+    printf("%ld\n", strtol(argv[1], NULL, 10) + strtol(argv[2], NULL, 10));
+    return UTILS_OK;
+}
+
+int main(void)
+{
+    utils_cli_t* cli = utils_cli_create(true);   // catch ctrl-c & ctrl-z
+    int code = 1;
+
+    if (!cli)
+        return 1;
+    utils_cli_set_flags(cli, C_API_CLI_FLAGS_TERM2);
+    if (utils_cli_set_parsed_command(cli, "add", add, 2, 2, NULL, false) == UTILS_OK
+        && utils_cli_start(cli, NULL, 0, 1) == UTILS_OK)
+        code = utils_cli_get_code(cli);
+    else
+        fprintf(stderr, "%s\n", utils_exception_format());
+    utils_cli_destroy(cli);
+    return code;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/cli.html#c-api).

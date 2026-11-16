@@ -7,6 +7,7 @@ A global verbose level and macros that only print when the level is high enough.
  - [Levels](#levels)
  - [Macros](#macros)
  - [Example](#example)
+ - [C API](#c-api)
 
 ## Levels
 
@@ -52,3 +53,39 @@ int main(void)
     return 0;
 }
 ```
+
+## C API
+The same global level, with `printf` style logs locked like the C++ macros (the C and C++ logs of one program never mix).
+
+| C++ | C |
+|---|---|
+| `set_verbose(Advanced)` / `verbose.load()` | `utils_verbose_set(C_API_VERBOSE_ADVANCED)` / `utils_verbose_get()` |
+| `onVerbose(level, info)` | `utils_verbose_log(level, fmt, ...)` (`utils_verbose_vlog` with a `va_list`) |
+| `onVerboseC(output, level, info)` | `utils_verbose_log_to(FILE*, level, fmt, ...)` |
+| `utils::verbose::locked(fn)` | `utils_verbose_locked(fn, data)` |
+| `onVerboseFn(level, code)` | `utils_verbose_on(level, fn, data)` |
+
+```c
+#define _Verbose
+#include <utils.h>
+#include <stdio.h>
+
+static int dump(void* data)
+{
+    printf("%d workers\n", *(int*)data); // the output is locked while fn runs
+    return UTILS_OK;
+}
+
+int main(void)
+{
+    int workers = 3;
+
+    utils_verbose_set(C_API_VERBOSE_ADVANCED);
+    utils_verbose_log(C_API_VERBOSE_BASIC, "Starting %d workers...", workers);
+    utils_verbose_log(C_API_VERBOSE_DEBUG, "never displayed (level ADVANCED)");
+    utils_verbose_log_to(stderr, C_API_VERBOSE_ADVANCED, "on the error output");
+    return utils_verbose_on(C_API_VERBOSE_BASIC, dump, &workers) == UTILS_OK ? 0 : 1;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/verbose.html#c-api).

@@ -9,10 +9,11 @@ Tools for the program itself: id distribution, delayed tasks, a pool of workers 
  - [LoadBalancer](#loadbalancer)
  - [HybridMemory](#hybridmemory)
  - [Example](#example)
+ - [C API](#c-api)
  - [Errors](#errors)
 
 ## IdHandler
-`IdHandler<T>` (`T` integer) gives unique ids, starting at `1` (`0` is reserved as "no id"), and reuses the freed ones first. Every method takes `safe_mode = true` (lock, thread safe).
+`IdHandler<T>` (`T` integer) gives unique ids and reuses the freed ones first: for an unsigned `T` they start at `1` (`0` is reserved as "no id"), for a signed `T` at `std::numeric_limits<T>::min()`. Every method takes `safe_mode = true` (lock, thread safe).
 
 | Method | Description |
 | ------ | ----------- |
@@ -117,6 +118,44 @@ memory.fetch(out);                                          // memory -> host: {
 
 utils::system::HybridMemory<float> vulkan(8, utils::system::MemoryMode::Vulkan);   // GpuUnavailable without Vulkan
 ```
+
+## C API
+| C++ | C |
+|---|---|
+| `IdHandler<T>` (integer `T`) | `utils_id_handler_<name>_t*` (`<name>` = `i8` ... `u64`, `size`): `_allocate(handler, safe_mode)` (`0` on error), `_free`, `_use`, `_preview` |
+| `Scheduler` | `utils_scheduler_t*`: `utils_scheduler_schedule(scheduler, delay_ms, task, data)` returns the task id (`0` on error), `utils_scheduler_cancel` / `_cancel_all` |
+| `LoadBalancer<Worker>` | `utils_load_balancer_t*` of `utils_worker_t` (a `Worker` carrying a `void* data`): `utils_load_balancer_get_worker` waits for a free one, give it back with `utils_worker_set_working_status(worker, false)` |
+| `HybridMemory<T>` | `utils_hybrid_memory_<name>_t*` per fixed type (+ `bool`, `char`), or `utils_hybrid_memory_t*` in bytes |
+| `MemoryMode` | `utils_memory_mode_t` (`C_API_MEMORY_MODE_AUTO` ... `_CUSTOM`) |
+| `IGpu` | `utils_gpu_t*`: `utils_gpu_create(mode)` for a backend, `utils_gpu_create_custom(&callbacks, data)` for a GPU of the C side (`utils_gpu_callbacks_t`) |
+
+```c
+#define _System
+#include <utils.h>
+#include <stdio.h>
+
+int main(void)
+{
+    float values[] = {1.0f, 2.0f, 3.0f, 4.0f};
+    float out[4] = {0};
+    utils_hybrid_memory_f32_t* memory = utils_hybrid_memory_f32_create(4, C_API_MEMORY_MODE_AUTO); // GPU when available, else RAM
+
+    if (!memory
+        || utils_hybrid_memory_f32_store(memory, values, 4, 0) != UTILS_OK
+        || utils_hybrid_memory_f32_set(memory, 0, 10.0f) != UTILS_OK
+        || utils_hybrid_memory_f32_join(memory) != UTILS_OK
+        || utils_hybrid_memory_f32_fetch(memory, out, 4, 0) != UTILS_OK) {
+        fprintf(stderr, "%s\n", utils_exception_format());
+        utils_hybrid_memory_f32_destroy(memory);
+        return 1;
+    }
+    printf("%g %g %g %g (on the gpu: %d)\n", out[0], out[1], out[2], out[3], utils_hybrid_memory_f32_is_on_gpu(memory));
+    utils_hybrid_memory_f32_destroy(memory);
+    return 0;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/system.html#c-api).
 
 ## Errors
 | Code | Raised when |

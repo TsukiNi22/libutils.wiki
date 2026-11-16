@@ -5,6 +5,9 @@ There are two ways to include the libutils:
 ```
 > Both are the same on the user side, `#include <utils.hpp>` is only a redirection (with a message when `utils/utils.hpp` can't be found).
 
+> [!TIP]
+> From C, the root header is `<utils.h>` (same as `<utils/utils.h>`) with the same defines: see [C API (usage)](C-API-(usage)).
+
 > [!IMPORTANT]
 > Always include the root header, never a libutils header one by one. The only exception: the [observers](Observer) (`<utils/security/observer/Observer.hpp>`...).
 
@@ -90,4 +93,4 @@ Define the sections right before the include:
 > The warnings of the lib are handled with defines too, see [Warning (usage)](Warning-(usage)).
 
 ## Version
-`utils::version` (`"vX.Y.Z"`) and the macro `__LIBUTILS_VERSION__` give the installed version (`"[unknown]"` when `utils/version.hpp` is missing).
+`utils::version` (`"vX.Y.Z"`) and the macro `__LIBUTILS_VERSION__` give the installed version (`"[unknown]"` when `utils/version.hpp` is missing); in C, `utils_version` and `__LIBUTILS_VERSION__` from `utils/version.h`.

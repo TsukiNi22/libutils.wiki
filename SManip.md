@@ -9,6 +9,7 @@ String tools: styled text with tags, compile time strings, codecs and parsers.
  - [Codec](#codec)
  - [Parser](#parser)
    - [EETP protocol](#eetp-protocol)
+ - [C API](#c-api)
 
 ## format
 `utils::smanip::format(s)` replaces the tags `<style|style|...>` by the ANSI sequences ([IOManip](IOManip)), `<>` resets the style. Unknown styles are ignored, the names are case insensitive.
@@ -67,3 +68,43 @@ utils::smanip::parser::EETPContent content = server.parse("client", framed); // 
 
 > [!WARNING]
 > Both sides must use `v3.0.0` or later (framing changed). A tampered message fails the GCM authentication (`Decryption`, or `Codec` when the encoding is broken), a malformed frame throws `Parser`.
+
+## C API
+| C++ | C |
+|---|---|
+| `std::string` (bytes, can hold `'\0'`) | `utils_string_t*`: `utils_string_create(data, size)`, `utils_string_data`, `utils_string_size`, `utils_string_copy_r` |
+| `format(s)` | `utils_smanip_format(str)` (thread local result) / `utils_smanip_format_r(str, buf, size)` |
+| `Base64Codec` | `utils_codec_create_base64()`; a codec of the C side: `utils_codec_create(encode, decode, data)`; `utils_codec_encode` / `utils_codec_decode` into a `utils_string_t*` |
+| `EETPContent` | `utils_eetp_content_t*` (`utils_eetp_content_create(type)`, `_add_data`, `_get_data`) |
+| `EETPParser` | `utils_eetp_parser_t*`: `utils_eetp_parser_format(parser, id, content, out)` / `utils_eetp_parser_parse(parser, id, in, size, out)` |
+
+A codec given to a parser (`utils_eetp_parser_create_with`, `utils_eetp_parser_set_codec`) belongs to the parser on success: never destroy or use it after.
+
+```c
+#define _SManip
+#include <utils.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    utils_codec_t* codec = utils_codec_create_base64();
+    utils_string_t* encoded = utils_string_create(NULL, 0);
+    utils_string_t* decoded = utils_string_create(NULL, 0);
+    int ret = 1;
+
+    if (codec && encoded && decoded
+        && utils_codec_encode(codec, "hello", strlen("hello"), encoded) == UTILS_OK
+        && utils_codec_decode(codec, utils_string_data(encoded), utils_string_size(encoded), decoded) == UTILS_OK) {
+        printf("%s -> %s\n", utils_string_data(encoded), utils_string_data(decoded)); // aGVsbG8= -> hello
+        printf("%s\n", utils_smanip_format("<strong|underlined>USAGE<> ./app [options]"));
+        ret = 0;
+    }
+    utils_string_destroy(decoded);
+    utils_string_destroy(encoded);
+    utils_codec_destroy(codec);
+    return ret;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/smanip.html#c-api).

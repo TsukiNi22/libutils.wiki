@@ -53,3 +53,6 @@ template<typename T, typename U>
 requires utils::concepts::AddableWith<T, U>
 auto sum(const T& a, const U& b) {return a + b;}
 ```
+
+> [!NOTE]
+> The concepts only exist at compile time in C++: this section has no C API.

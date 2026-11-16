@@ -65,7 +65,7 @@ cmake --build $BUILD_DIR --target package                 # mingw64-libutils-* R
 ## Your project
 **The same CMake code works for Linux and Windows**, only the configuration command changes:
 ```cmake
-find_package(utils 4.2.0 REQUIRED)
+find_package(utils 5.0.0 REQUIRED)
 target_link_libraries(${TARGET} PRIVATE utils::utils)   # includes, OpenSSL, ws2_32 on Windows & library
 ```
 ```bash
@@ -133,7 +133,7 @@ See [Workflow (CI-CD)](Workflow-(CI‐CD)).
 
 int main(void)
 {
-    std::cout << utils::version << " " << UTILS_PLATFORM          // "v4.2.0 windows"
+    std::cout << utils::version << " " << UTILS_PLATFORM          // "v5.0.0 windows"
         << " " << utils::network::resolve_hostname("localhost")   // "127.0.0.1" (Winsock)
         << std::endl;
     return 0;

@@ -13,6 +13,7 @@ Two tools: `ArgParser` checks and parses `argc / argv` against the usages of the
  - [Settings](#settings)
    - [Setting](#setting)
    - [Casts](#casts)
+ - [C API](#c-api)
  - [Errors](#errors)
 
 ## ArgParser
@@ -153,6 +154,53 @@ settings.cast<utils::arguments::CastType::Path>("root", "/srv/www");
 settings.get<std::uint32_t>("port") += 1;                            // edit in place
 std::filesystem::path root = settings["root"];
 ```
+
+## C API
+| C++ | C |
+|---|---|
+| `ArgParser(binary, description)` | `utils_argparser_t*`: `utils_argparser_create(binary, description)` / `utils_argparser_destroy` |
+| `setFlag(id, {short, flag, long, env}, options, ...)` | `utils_argparser_set_flag(parser, id, short, flag, long, env, options, count, description, unlimited, ignore_case, force)`, options as `utils_argparser_flag_option_t {name, mandatory, check, data}` |
+| `setOption`, `setUsage`, `setDefaultUsage` | `utils_argparser_set_option`, `utils_argparser_set_usage(parser, id, name, ordered, ids, mandatory, count, description, force)`, `utils_argparser_set_default_usage` |
+| a check hook | `int check(const char* option, void* data)`: `UTILS_OK` = valid, `utils_fail(code, message)` = invalid; the default ones are `utils_argparser_check_*` |
+| `parse(argc, argv, failsafe)` | `utils_argparser_parse(parser, argc, argv, failsafe)` → `utils_argparser_result_t*` (`utils_argparser_result_*`, destroy it) |
+| `Settings` | `utils_settings_t*`: `utils_settings_add_<name>`, `_set_<name>`, `_get_<name>`, `_is_<name>` per fixed type (`str` for a string), bytes, `utils_settings_auto_cast` / `utils_settings_cast` (`C_API_SETTINGS_CAST_*`) |
+
+The help is displayed by the help hook, then the parsing fails with the code `Exit` (type `None`): test `utils_exception.type == C_API_EXCEPTION_TYPE_NONE`.
+
+```c
+#define _Arguments
+#include <utils.h>
+#include <stdio.h>
+
+int main(int argc, char* argv[])
+{
+    utils_argparser_t* parser = utils_argparser_create("app", "Process some numbers");
+    utils_argparser_flag_option_t value = {"value", true, utils_argparser_check_int32, NULL};
+    const char* ids[] = {"number", "verbose"};
+    const bool mandatory[] = {true, false};
+    utils_argparser_result_t* result = NULL;
+
+    if (!parser)
+        return 1;
+    utils_argparser_set_flag(parser, "number", "n", "num", "number", "APP_NUMBER", &value, 1, "A number", false, false, false);
+    utils_argparser_set_flag(parser, "verbose", "v", NULL, "verbose", NULL, NULL, 0, "Verbose mode", false, false, false);
+    utils_argparser_set_usage(parser, "main", "main", false, ids, mandatory, 2, "Main usage", false);
+    result = utils_argparser_parse(parser, argc, (const char* const*)argv, false);
+    if (!result) {
+        utils_argparser_destroy(parser);
+        return utils_exception.type == C_API_EXCEPTION_TYPE_NONE ? 0 : 1; // -h: not an error
+    }
+    for (size_t i = 0; i < utils_argparser_result_count(result); ++i)
+        for (size_t j = 0; j < utils_argparser_result_arguments_count(result, i); ++j)
+            printf("%s: %s %zu value(s)\n", utils_argparser_result_usage(result, i),
+                utils_argparser_result_argument_id(result, i, j), utils_argparser_result_values_count(result, i, j));
+    utils_argparser_result_destroy(result);
+    utils_argparser_destroy(parser);
+    return 0;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/arguments.html#c-api).
 
 ## Errors
 

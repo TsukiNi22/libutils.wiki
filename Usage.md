@@ -6,7 +6,7 @@
 ## CMake
 Once installed ([Installing](Installing)):
 ```cmake
-find_package(utils 4.2.0 REQUIRED)                      # minimal version
+find_package(utils 5.0.0 REQUIRED)                      # minimal version
 target_link_libraries(${TARGET} PRIVATE utils::utils)   # includes, static lib & OpenSSL
 ```
 
@@ -30,7 +30,7 @@ A missing package stops the configuration with a message giving the package to i
 
 int main(void)
 {
-    std::cout << utils::version << std::endl; // "v4.2.0"
+    std::cout << utils::version << std::endl; // "v5.0.0"
     return 0;
 }
 ```
@@ -42,4 +42,5 @@ int main(void)
 | [Includes](Includes-(usage)) | How to only include some parts of the libutils or everything... |
 | [Exception](Exception-(usage)) | Want to add new custom exception ? |
 | [Warning](Warning-(usage)) | How to enable/disable warning individually or by groups |
+| [C API](C-API-(usage)) | Call libutils from C: `utils.h`, the link, the error status, the handles, the strings, the callbacks |
 | [Windows](Windows-(usage)) | Cross compilation for Windows (MinGW-w64): toolchain, packages, your project, tests |

@@ -9,6 +9,7 @@ RAII wrappers around the system tools (through [Platform](Platform), same API on
  - [Poll](#poll)
  - [SharedObject](#sharedobject)
  - [SharedMemory](#sharedmemory)
+ - [C API](#c-api)
  - [Errors](#errors)
 
 ## Pipe & Dup
@@ -100,7 +101,7 @@ Message passing between processes through a POSIX shared memory divided in **slo
 
 | Method | Description |
 | ------ | ----------- |
-| `SharedMemory(ownership = getpid())` | Instance with its ownership |
+| `SharedMemory(ownership = getpid())` | Instance with its ownership (`pid_t`; the `std::uint16_t` constructor is a migration, removed around `v6.0.0`) |
 | `init<true, policy>(name, size, queue)` | **Create** the shared memory (`policy`: slot layout, see below) |
 | `init(name)` | **Open** an existing one (the size and queue are read from it) |
 | `send(bytes, target, lastSending, lastTransmission, failsafe)` | Send a message, returns its `Id` (`failsafe = true` waits for a free slot instead of `OutOfMemory`) |
@@ -132,6 +133,49 @@ client.init("/my-shm");
 client.join();
 auto messages = client.read();                               // id -> payloads
 ```
+
+## C API
+| C++ | C |
+|---|---|
+| `Pipe` / `Dup` | `utils_pipe_t*` / `utils_dup_t*` (`utils_pipe_create(read, write)`, `utils_pipe_trigger`...) |
+| `Process` | `utils_process_t*`: `utils_process_spawn` (fork), `utils_process_spawn_exec(process, path, args, count)`, `utils_process_wait(process, &status)` (`utils_process_status_t`) |
+| `Poll` | `utils_poll_t*`: `utils_poll_link`, `utils_poll_wait(poll, delay, events, max)` into an array of `struct epoll_event` |
+| `SharedObject` | `utils_shared_object_t*`: `utils_shared_object_load_function(so, name)` returns a `void*` to cast |
+| `SharedMemory` | `utils_shm_t*`: `utils_shm_init(shm, name, size, queue, create, layout, group_size, forced)`, the layout chosen at runtime (`C_API_SHM_LAYOUT_*`); `utils_shm_send(shm, bytes, size, &target, ...)` with a `utils_shm_target_t`; `utils_shm_read` → `utils_shm_messages_t*` |
+
+In C the group size of `C_API_SHM_LAYOUT_COMPACT_SEMI_ALIGNED` is a power of 2 from 1 to 64.
+
+```c
+#define _POSIX_C_SOURCE 200809L // strict C on Unix: the POSIX structures (pid_t, struct sockaddr...)
+#define _Encapsulation
+#include <utils.h>
+#include <stdio.h>
+#include <unistd.h>
+
+int main(void)
+{
+    utils_pipe_t* pipe = utils_pipe_create(-1, -1);
+    utils_process_t* process = utils_process_create();
+    utils_process_status_t status = {0};
+    const char* args[] = {"hello"};
+    char buf[16] = {0};
+
+    if (!pipe || !process || utils_pipe_trigger(pipe) != UTILS_OK)
+        return 1;
+    utils_process_dup(process, utils_pipe_get_write(pipe), STDOUT_FILENO); // child: stdout -> pipe
+    if (utils_process_spawn_exec(process, "echo", args, 1) == -1)
+        return 1;
+    utils_pipe_close_write(pipe);
+    if (read(utils_pipe_get_read(pipe), buf, sizeof(buf) - 1) > 0)
+        printf("child said: %s", buf);                                     // "hello\n"
+    utils_process_wait(process, &status);                                  // status.exited, status.code == 0
+    utils_process_destroy(process);
+    utils_pipe_destroy(pipe);
+    return status.code;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/encapsulation.html#c-api).
 
 ## Errors
 

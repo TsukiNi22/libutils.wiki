@@ -8,6 +8,7 @@ The system calls used by the whole library, with the **same names, arguments and
  - [Calls](#calls)
  - [Windows behavior](#windows-behavior)
  - [Example](#example)
+ - [C API](#c-api)
  - [Errors](#errors)
 
 ## Platform detection
@@ -68,6 +69,37 @@ utils::platform::close(fds[0]);
 utils::platform::close(fds[1]);
 std::cout << utils::platform::strerror(ECONNREFUSED) << std::endl; // "Connection refused" (Unix & Windows)
 ```
+
+## C API
+Every call is `utils_platform_<name>` with the same contract (`-1` and `errno`, no `utils_exception`). `dladdr` fills a `utils_platform_dl_info_t` instead of `Dl_info` (which needs `_GNU_SOURCE`).
+
+> [!NOTE]
+> In strict C (`-std=c11`, `-std=c23`) on Unix, the POSIX structures of these calls need the POSIX features: `#define _POSIX_C_SOURCE 200809L` before the first include (already the default with `-std=gnu11` / `gnu23`).
+
+```c
+#define _POSIX_C_SOURCE 200809L
+#define _Platform
+#include <utils.h>
+#include <errno.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int fds[2];
+    char buf[3] = {0};
+
+    if (utils_platform_pipe(fds) != 0)                          // -1 & errno on error, like POSIX
+        return 1;
+    utils_platform_write(fds[1], "ok", 2);
+    utils_platform_read(fds[0], buf, 2);                        // "ok"
+    utils_platform_close(fds[0]);
+    utils_platform_close(fds[1]);
+    printf("%s %s\n", buf, utils_platform_strerror(ECONNREFUSED)); // "Connection refused" (Unix & Windows)
+    return 0;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/platform.html#c-api).
 
 ## Errors
 The calls never throw: they return `-1` (`nullptr` for `dlopen` / `dlsym`, an `EAI_*` code for `getaddrinfo`) and set `errno` (`dlerror` for the dynamic loading), like the system calls. The classes built on them ([Encapsulation](Encapsulation), [Network](Network), [Cli](Cli)) turn these errors into exceptions.

@@ -9,6 +9,7 @@ A TCP `Server` and `Client` built on a socket ([Socket](Socket)). The messages (
  - [Client](#client)
  - [Threads](#threads)
  - [Example](#example)
+ - [C API](#c-api)
  - [Errors](#errors)
 
 ## Types
@@ -80,6 +81,49 @@ client.join();
 for (const utils::network::Payload& payload: client.listen())
     std::cout << payload << std::endl;
 ```
+
+## C API
+| C++ | C |
+|---|---|
+| `std::make_shared<TCPSocket>()` | `utils_socket_create_tcp()`; a transport of the C side: `utils_socket_create(&callbacks, data)` (`utils_socket_callbacks_t`) |
+| `Server(socket, address)` / `Client(socket, address)` | `utils_server_create(socket, &address)` / `utils_client_create(socket, &address)` (socket `NULL` = a new TCP socket, address `NULL` = the default one) |
+| `Address` | `utils_network_address_t` |
+| `server.listen()` | `utils_server_listen(server, messages)` into a `utils_network_messages_t*` (fd → payloads) |
+| `client.listen()` | `utils_client_listen(client, payloads)` into a `utils_payloads_t*` |
+| `send(payload)` / `send<true>` / `flush` | `utils_*_send(..., data, size)` / `utils_*_send_buffered` / `utils_*_flush` (a payload can hold `'\0'`) |
+| `getStatus()` | `utils_*_get_status` (`C_API_NETWORK_STATUS_*`) |
+| `is_ip` / `resolve_hostname` | `utils_network_is_ip` / `utils_network_resolve_hostname` (and `_r`) |
+
+```c
+#define _POSIX_C_SOURCE 200809L // strict C on Unix: the POSIX structures (pid_t, struct sockaddr...)
+#define _Network
+#include <utils.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    utils_client_t* client = utils_client_create(NULL, NULL);     // new TCP socket, localhost:8080
+    utils_payloads_t* payloads = utils_payloads_create();
+    int ret = 1;
+
+    if (client && payloads && utils_client_start(client) == UTILS_OK
+        && utils_client_send(client, "hello", strlen("hello")) == UTILS_OK
+        && utils_client_join(client) == UTILS_OK
+        && utils_client_listen(client, payloads) == UTILS_OK) {
+        for (size_t i = 0; i < utils_payloads_count(payloads); ++i)
+            printf("%s\n", utils_payloads_get(payloads, i, NULL));
+        ret = 0;
+    } else {
+        fprintf(stderr, "%s\n", utils_exception_format());
+    }
+    utils_payloads_destroy(payloads);
+    utils_client_destroy(client);
+    return ret;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/network.html#c-api).
 
 ## Errors
 

@@ -135,7 +135,7 @@ add_dependencies(${TARGET} generated_external_exception_header)
 target_include_directories(${TARGET} PRIVATE include/exception)
 ```
 
-> PS: don't forget to link the libutils in your compilation ._. (`find_package(utils 4.0.0 REQUIRED)` + `target_link_libraries(${TARGET} PRIVATE utils::utils)`)
+> PS: don't forget to link the libutils in your compilation ._. (`find_package(utils 5.0.0 REQUIRED)` + `target_link_libraries(${TARGET} PRIVATE utils::utils)`)
 
 ## Usage
 

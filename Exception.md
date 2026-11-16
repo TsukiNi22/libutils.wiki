@@ -10,6 +10,7 @@ To add your own codes, see [Exception (usage)](Exception-(usage)).
  - [Throw & catch](#throw--catch)
  - [Output](#output)
  - [Codes](#codes)
+ - [C API](#c-api)
 
 ## Classes
 
@@ -242,3 +243,38 @@ utils::exception::FatalException(utils::exception::InternalCode::Mmap, "shm");  
 |---|---|---|
 | `VectorInvalidIndex` | Invalid index on a vector | Fatal, Error, Warning |
 | `MatrixSingular` | Can't invert a singular matrix | Fatal, Error, Warning |
+
+## C API
+The C API never lets an exception cross the C boundary: each call is guarded, returns `UTILS_OK` / `UTILS_KO` (or `NULL` / `0`) and, on failure, fills the thread local **status** `utils_exception` (read like `errno`). The full guide is [Use libutils from C](https://tsukini22.github.io/libutils/docs/c-api.html).
+
+| C++ | C |
+|---|---|
+| `catch (const IException& e)` | `if (ret != UTILS_OK)` then read `utils_exception` |
+| `e.getType()` / `e.getCode()` | `utils_exception.type` / `utils_exception.code` (`C_API_OTHER_EXCEPTION_CODE` for a non-libutils exception) |
+| `e.what()` / `e.info()` | `utils_exception.what` / `utils_exception.info` |
+| `e.loc()` | `utils_exception.file`, `.line`, `.function`, `.module` |
+| `e.formated()` | `utils_exception_format()` / `utils_exception_format_r(buf, size)` |
+| `throw ErrorException(code, info)` in a callback | `return utils_fail(code, info);` |
+
+`utils_exception.exception` is `true` when the **last** call failed; `origin` tells where the error comes from (`C_API_EXCEPTION_ORIGIN_INTERNAL`, `_EXTERNAL`, `_STD`, `_UNKNOWN`, `_C`).
+
+```c
+#define _Exception
+#define _Verbose
+#include <utils.h>
+#include <stdio.h>
+
+int main(void)
+{
+    if (utils_verbose_log(C_API_VERBOSE_BASIC, "%s", "hello") != UTILS_OK) {
+        fprintf(stderr, "%s\n", utils_exception_format()); // same output as formated()
+        return 1;
+    }
+    utils_fail(42, "set from C");                         // origin C_API_EXCEPTION_ORIGIN_C, returns UTILS_KO
+    printf("%llu %s\n", (unsigned long long)utils_exception.code, utils_exception.info); // 42 set from C
+    utils_exception_clear();
+    return 0;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/exception.html#c-api).

@@ -11,6 +11,7 @@ Functions returning the ANSI escape sequences (to write on a terminal) and reade
  - [Reports](#reports)
  - [Special characters](#special-characters)
  - [Example](#example)
+ - [C API](#c-api)
 
 ## Styles
 
@@ -88,3 +89,34 @@ std::cout << utils::iomanip::set_style({utils::iomanip::Style::Strong, utils::io
           << utils::iomanip::color(utils::iomanip::Color::Red) << "error" << utils::iomanip::reset()
           << " see " << utils::iomanip::hyperlink("the wiki", "https://github.com/TsukiNi22/libutils/wiki") << std::endl;
 ```
+
+## C API
+Every sequence is a string: `utils_iomanip_<name>` with the C++ name. A sequence without argument is a static string; a sequence with arguments is kept in a thread local buffer valid until the next call of the same function in the thread, and its `_r` version copies it in a buffer of yours (returns the full length like `snprintf`). The enums are `utils_iomanip_color_t` (`C_API_IOMANIP_COLOR_*`), `utils_iomanip_back_color_t`, `utils_iomanip_style_t` (`C_API_IOMANIP_STYLE_*`), `utils_iomanip_reset_style_t`, `utils_iomanip_char_t` (`C_API_IOMANIP_CHAR_*`), `utils_iomanip_mouse_button_t`.
+
+| C++ | C |
+|---|---|
+| `set_style({...})` | `utils_iomanip_set_styles(styles, count)` (`utils_iomanip_set_style` for one) |
+| `color(Color::Red)` | `utils_iomanip_color(C_API_IOMANIP_COLOR_RED)` |
+| `pos(row, col)` | `utils_iomanip_pos(row, col)` / `utils_iomanip_pos_r(row, col, buf, size)` |
+| `read_cursor_position()` | `utils_iomanip_read_cursor_position(&row, &col)` |
+| `read_mouse_event()` | `utils_iomanip_read_mouse_event(&event)` (`utils_iomanip_mouse_event_t`) |
+
+```c
+#define _IOManip
+#include <utils.h>
+#include <stdio.h>
+
+int main(void)
+{
+    utils_iomanip_style_t styles[] = {C_API_IOMANIP_STYLE_STRONG, C_API_IOMANIP_STYLE_UNDERLINED};
+    char link[256];
+
+    utils_iomanip_enable_ansi(); // Windows console: interpret the sequences
+    utils_iomanip_hyperlink_r("the docs", "https://tsukini22.github.io/libutils/docs/", link, sizeof(link));
+    printf("%s%serror%s see %s\n", utils_iomanip_set_styles(styles, 2), utils_iomanip_color(C_API_IOMANIP_COLOR_RED),
+        utils_iomanip_reset(), link);
+    return 0;
+}
+```
+
+Every function of the C API of the section, read from its header: [C API](https://tsukini22.github.io/libutils/docs/iomanip.html#c-api).

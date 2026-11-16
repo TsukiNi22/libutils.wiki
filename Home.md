@@ -1,18 +1,18 @@
 > [!WARNING]
-> This documentation is only up to date as of `19/10/2026`, using files from version `v4.3.1` [2539e11](https://github.com/TsukiNi22/libutils/commit/2539e11).
+> This documentation is only up to date as of `16/11/2026`, using files from version `v5.0.0` (not released yet) [23d2be3](https://github.com/TsukiNi22/libutils/commit/23d2be3).
 
 > [!NOTE]
-> The `libutils` is a C++20 utility library containing multiple tools for c++ projects (see [here](https://github.com/TsukiNi22/cpp_project_template) for the c++ project template) built with Clang and CMake, and distributed via a self-hosted repository (supported: `.rpm`, `.deb`, Arch `.pkg.tar.zst`). It runs on Unix (Linux, BSD, macOS) and on Windows (cross compiled with MinGW-w64, distributed as the `mingw64-libutils*` packages, see [Windows (usage)](Windows-(usage))).
+> The `libutils` is a C++20 utility library containing multiple tools for c++ projects, also callable from C (C11 / C23) through its [C API](C-API-(usage)) (see [here](https://github.com/TsukiNi22/cpp_project_template) for the c++ project template) built with Clang and CMake, and distributed via a self-hosted repository (supported: `.rpm`, `.deb`, Arch `.pkg.tar.zst`). It runs on Unix (Linux, BSD, macOS) and on Windows (cross compiled with MinGW-w64, distributed as the `mingw64-libutils*` packages, see [Windows (usage)](Windows-(usage))).
 
 > [!TIP]
-> Technical documentation and interactive graph of the project: [tsukini22.github.io/libutils/docs](https://tsukini22.github.io/libutils/docs/).
+> Documentation site (EN / FR, searchable, with the C++ and C API of every section read from the headers) and interactive graph of the project: [tsukini22.github.io/libutils/docs](https://tsukini22.github.io/libutils/docs/).
 
 ## Wiki Pages
 
 | Page | Content |
 | ---- | ------- |
 | [Installing](Installing) | Installation methods: prebuilt packages, repository setup, building from source |
-| [Usage](Usage) | How to include and use libutils in your own project |
+| [Usage](Usage) | How to include and use libutils in your own project (C++ and [C](C-API-(usage))) |
 | [Tools Preview](Tools-Preview) | Quick overview of all available tools and modules at a glance |
 | [Sections](Sections) | Detailed overview of all available tools and modules |
 | [Workflow (CI-CD)](Workflow-(CI‐CD)) | GitHub Actions pipeline, packaging and release process |

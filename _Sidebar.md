@@ -4,6 +4,7 @@
     - [Includes](Includes-(usage))
     - [Exception](Exception-(usage))
     - [Warning](Warning-(usage))
+    - [C API](C-API-(usage))
     - [Windows](Windows-(usage))
   - ### [Tools Preview](Tools-Preview)
 
