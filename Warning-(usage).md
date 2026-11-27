@@ -30,6 +30,18 @@ warning disable:               NO_<warning>
 | Fatal Exception | Usage | `FATALEXCEPTION_USAGE_WARNING` |
 | 2etp Parser | Usage | `EETPPARSER_USAGE_WARNING` |
 
+### Attributes
+The attributes of the declarations are checked by the compiler itself: these warnings don't depend on the defines above.
+
+| Attribute | Warns when | Compiler |
+|---|---|---|
+| `_nodiscard` (every function of the C API that returns, except `utils_fail`, `utils_exception_set` and the logs) | A status, a handle or a value is not read: `(void)call(...)` ignores it on purpose | gcc, clang |
+| `_read_only` / `_write_only` / `_read_write` | A buffer is smaller than the size given with it | gcc |
+| `_format` | The arguments don't match the format of a printf style log | gcc, clang |
+| `_warning(msg)` / `_error(msg)` | A function marked so is called (warning / error) | gcc, clang |
+| `_lifetimebound` | A reference returned by a getter outlives its object | clang |
+| `_fd_arg*`, `_null_terminated_string_arg` | A closed descriptor or a string without `'\0'` is given (`-fanalyzer`) | gcc 13+ / 14+ |
+
 ### Example
 ```c++
 #define _Warning                            // everything
