@@ -76,6 +76,7 @@
 
 | Name | Description |
 | ---- | ----------- |
+| [demangle](SManip#demangle) | Readable name of a symbol or of a type |
 | [format](SManip#format) | Something like `std::format` but to insert the ANSI styles from `IOManip` |
 | [Codec](SManip#codec) | Codecs used to encode/decode strings (Base64) |
 | [Parser](SManip#parser) | Parsers used to format/parse strings (EETP protocol) |
@@ -110,7 +111,7 @@
 | Name | Description |
 | ---- | ----------- |
 | [Encryption](Encryption) | Encrypt/Decrypt with RSA or AES (sub-section) |
-| [Observer](Observer) | Instance tracking and report of abnormal behaviors like memory leaks using notifiers (sub-section) |
+| [Observer](Observer) | Instance tracking and report of abnormal behaviors like memory leaks using notifiers, with their creation trace (sub-section) |
 
 ## System
 | Name | Description |

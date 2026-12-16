@@ -50,7 +50,11 @@ Functions returning the ANSI escape sequences (to write on a terminal) and reade
 | `scroll_up(n)`, `scroll_down(n)` | Scroll |
 | `save_screen()`, `load_screen()` | Alternate screen |
 | `hyperlink(display, link)`, `file_hyperlink(display, path)` | Clickable links (OSC 8) |
+| `existing_file_hyperlink(display, path)` | Link to the absolute path, `display` alone without such a file |
 | `esc()`, `csi(code)` | Raw `ESC` / `ESC[` + code |
+
+> [!NOTE]
+> The links are written even when the output is not a terminal (file, pipe).
 
 ## Modes
 
@@ -100,6 +104,7 @@ Every sequence is a string: `utils_iomanip_<name>` with the C++ name. A sequence
 | `pos(row, col)` | `utils_iomanip_pos(row, col)` / `utils_iomanip_pos_r(row, col, buf, size)` |
 | `read_cursor_position()` | `utils_iomanip_read_cursor_position(&row, &col)` |
 | `read_mouse_event()` | `utils_iomanip_read_mouse_event(&event)` (`utils_iomanip_mouse_event_t`) |
+| `existing_file_hyperlink(display, path)` | `utils_iomanip_existing_file_hyperlink(display, path)` / `utils_iomanip_existing_file_hyperlink_r(display, path, buf, size)` |
 
 ```c
 #define _IOManip

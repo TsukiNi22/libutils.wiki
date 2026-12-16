@@ -105,6 +105,9 @@ int main(int argc, char* argv[])
 ```
 
 ## Settings
+> [!NOTE]
+> `utils::arguments::demangle` is a deprecated alias of [`utils::smanip::demangle`](SManip#demangle), removed around `v6.0.0`.
+
 A map `id -> Setting` (lookup with a `std::string_view` without copy).
 
 | Method | Description |

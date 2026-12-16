@@ -6,6 +6,7 @@ String tools: styled text with tags, compile time strings, codecs and parsers.
 ## Table of Contents
  - [format](#format)
  - [FixedString](#fixedstring)
+ - [demangle](#demangle)
  - [Codec](#codec)
  - [Parser](#parser)
    - [EETP protocol](#eetp-protocol)
@@ -25,6 +26,18 @@ std::cout << utils::smanip::format("<strong|underlined>USAGE<> ./app [options]")
 
 > [!NOTE]
 > `fixed_string` (renamed `FixedString` in `v3.0.0`) and `fixed_string.hpp` were removed in `v4.0.0`.
+
+## demangle
+`utils::smanip::demangle(name)`: readable name of a symbol or of `typeid(T).name()`. Unchanged when it can't be demangled, `""` for `nullptr`.
+
+```cpp
+std::cout << utils::smanip::demangle(typeid(std::string).name()) << std::endl;
+```
+
+In C: `utils_smanip_demangle(name)` (valid until the next call in the thread) or `utils_smanip_demangle_r(name, buf, size)`.
+
+> [!WARNING]
+> A one letter C name is read as a type (`"i"` -> `int`).
 
 ## Codec
 `ICodec` interface: `encode(s)`, `decode(s)`.

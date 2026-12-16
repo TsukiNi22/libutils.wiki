@@ -9,7 +9,7 @@ There are two ways to include the libutils:
 > From C, the root header is `<utils.h>` (same as `<utils/utils.h>`) with the same defines: see [C API (usage)](C-API-(usage)).
 
 > [!IMPORTANT]
-> Always include the root header, never a libutils header one by one. The only exception: the [observers](Observer) (`<utils/security/observer/Observer.hpp>`...).
+> Always include the root header, never a libutils header one by one.
 
 ## Table of Contents
  - [Defines](#defines)
