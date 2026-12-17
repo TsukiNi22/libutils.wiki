@@ -20,6 +20,7 @@ warning disable:               NO_<warning>
 | Backward compatibility | `BACKWARD_COMPATIBILITY_WARNING` | Use of a renamed / old API kept for compatibility (`_migration(x, y, z)`, `_legacy`, ex: the names renamed in `v3.0.0`) |
 | Linker | `LINKER_WARNING` | Dependencies needed by the linker, such as `-lssl -lcrypto` for the encryption part |
 | Usage | `USAGE_WARNING` | Things to use carefully (promises needed for custom things...) |
+| Missing | `MISSING_WARNING` | Something removed from the build: the [observers](Observer#without-observers) |
 
 ### Esoteric Warning
 | Name | Domain | Define |
@@ -29,6 +30,7 @@ warning disable:               NO_<warning>
 | AES Key | Linker | `AESKEY_LINKER_WARNING` |
 | Fatal Exception | Usage | `FATALEXCEPTION_USAGE_WARNING` |
 | 2etp Parser | Usage | `EETPPARSER_USAGE_WARNING` |
+| Observer | Missing | `OBSERVER_MISSING_WARNING` |
 
 ### Attributes
 The attributes of the declarations are checked by the compiler itself: these warnings don't depend on the defines above.

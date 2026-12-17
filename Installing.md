@@ -21,7 +21,7 @@
 | `libutils-dev-op` | Contains cmake configuration for `libutils-op` |
 | `libutils-dev-db` | Contains cmake configuration for `libutils-db` |
 | `libutils-dev-as` | Contains cmake configuration for `libutils-as` |
-| `libutils-op` | Compiled with optimization options |
+| `libutils-op` | Compiled with optimization options, no observer |
 | `libutils-db` | Compiled with debug options (intended for debugging only) |
 | `libutils-as` | Compiled with asan options (intended for debugging only) |
 
@@ -33,7 +33,7 @@
 | `mingw64-libutils-dev` | All includes needed and cmake global configuration (requires `mingw64-openssl` on Fedora, OpenSSL for MinGW built by hand on Debian) |
 | `mingw64-libutils-dev-op` | Contains cmake configuration for `mingw64-libutils-op` |
 | `mingw64-libutils-dev-db` | Contains cmake configuration for `mingw64-libutils-db` |
-| `mingw64-libutils-op` | Windows, compiled with optimization options |
+| `mingw64-libutils-op` | Windows, compiled with optimization options, no observer |
 | `mingw64-libutils-db` | Windows, compiled with debug options (no asan version with MinGW) |
 
 # Quick Setup - 1 (all)
@@ -116,8 +116,9 @@ cp -r include/* build/generated/* <your_project>/include/
 cp build/libutils.a <your_project>/libs/
 ```
 
-You can now compile your own project using `-I<your_project>/include/` and `-L<your_project>/libs/ -lutils` or using cmake:
+You can now compile your own project using `-D_NoObserver -I<your_project>/include/` and `-L<your_project>/libs/ -lutils` or using cmake:
 ```cmake
+target_compile_definitions(${TARGET} PRIVATE _NoObserver)
 target_include_directories(${TARGET} PRIVATE include)
 target_link_directories(${TARGET} PRIVATE ${CMAKE_SOURCE_DIR}/libs/)
 target_link_libraries(${TARGET} PRIVATE utils)

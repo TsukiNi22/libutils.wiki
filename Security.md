@@ -4,7 +4,7 @@
 | Page | Define | Namespace | Content |
 | ---- | ------ | --------- | ------- |
 | [Encryption](Encryption) | `_Encryption` | `utils::security::encryption` | `AESKey` (AES-256-GCM), `RSAKey` (RSA OAEP), `CommonRSAKey`, key tools |
-| [Observer](Observer) | `_Observer` | `utils::security::observer` | Instance tracking and the memory leak report at exit |
+| [Observer](Observer) | `_Observer` | `utils::security::observer` | Instance tracking and the memory leak report at exit (`Debug` and `Asan`) |
 
 ## C API
 | C++ | C |

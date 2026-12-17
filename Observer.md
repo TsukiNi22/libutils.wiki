@@ -3,10 +3,14 @@
 
 Most classes of the library inherit `Observer<"Name">`: each instance registers an id in a global handler, and the **memory leak notifier** reports the instances still alive when the program ends.
 
+> [!IMPORTANT]
+> `Debug` and `Asan` builds only: see [Without observers](#without-observers).
+
 ## Table of Contents
  - [Observers](#observers)
  - [Notifiers](#notifiers)
  - [Creation trace](#creation-trace)
+ - [Without observers](#without-observers)
  - [C API](#c-api)
  - [Example](#example)
 
@@ -74,6 +78,31 @@ The place is a clickable link to the file.
 
 > [!WARNING]
 > `ANotifier` holds the traces: rebuild a project that inherits it.
+
+## Without observers
+The Optimized library (`libutils-op`, `mingw64-libutils-op`) is built with `_NoObserver`.
+
+| `-DUTILS_OBSERVER=` (build from the sources) | Observers |
+| ------ | ------ |
+| `AUTO` (default) | In `Debug` and `Asan` |
+| `ON` | In every build type |
+| `OFF` | In none |
+
+With `_NoObserver`:
+- `Observer` and `UnsafeObserver` are empty classes: no registration, no report, no trace
+- The notifiers and `trace::` functions stay callable and report nothing
+- `utils_observer_create` gives an inert handle, `utils_observer_trace_enabled` returns `false`
+
+`utils::utils` gives the define to your code. C++ code linked by hand to `libutils.a` needs `-D_NoObserver`.
+
+```text
+undefined reference to `libutils_observer_mismatch__library_built_without_observers__add_D_NoObserver'
+```
+
+The observed classes are smaller without observers (`Vector2<int>`: 40 bytes, 16 without).
+
+> [!WARNING]
+> `Cli`, `Setting` and `Matrix` are not polymorphic without observers: never delete a derived class through them.
 
 ## C API
 | C++ | C |

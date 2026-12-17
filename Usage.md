@@ -20,6 +20,9 @@ The library linked follows the `CMAKE_BUILD_TYPE` of your project:
 
 A missing package stops the configuration with a message giving the package to install (same package names for RPM, DEB and Arch).
 
+> [!IMPORTANT]
+> `libutils.a` has no [observer](Observer#without-observers). C++ code linked to it without `utils::utils` needs `-D_NoObserver`.
+
 > [!NOTE]
 > Windows (MinGW-w64): the same CMake code works for both. Configure your project with a MinGW toolchain whose `CMAKE_FIND_ROOT_PATH` is the MinGW sysroot (`-DCMAKE_TOOLCHAIN_FILE=`: `cmake/toolchain/mingw-w64.cmake` of libutils, or `/usr/share/mingw/toolchain-mingw64.cmake` / `mingw64-cmake` on Fedora): `find_package` finds the `mingw64-libutils*` packages ([Installing](Installing#windows-cross-compilation)) or the install tree of a source build, and `utils::utils` also links `ws2_32`. Everything about Windows: [Windows (usage)](Windows-(usage)).
 

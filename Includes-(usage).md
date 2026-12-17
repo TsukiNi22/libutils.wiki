@@ -83,7 +83,7 @@ Define the sections right before the include:
 | `_C2DMP` | Algorithm giving the `distance` between 2 strings | `_Algorithms` | [Algorithms](Algorithms#c2dmp-hsm) |
 | `_SOS` | Algorithm used to hide data into any type of signal | `_Algorithms` | [Algorithms](Algorithms#sos) |
 | `_Encryption` | Tools such as RSA or AES to encrypt or decrypt data | `_Security` | [Encryption](Encryption) |
-| `_Observer` | Only a marker: the observers need a direct include | `_Security` | [Observer](Observer) |
+| `_Observer` | Instance tracking, memory leak report (`Debug` and `Asan`) | `_Security` | [Observer](Observer) |
 
 ## Rules
 > [!WARNING]
